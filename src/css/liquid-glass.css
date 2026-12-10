@@ -1,0 +1,615 @@
+/* Liquid Glass Design System - Apple's Latest Material Language */
+/* Inspired by macOS 15 Sequoia / iOS 18 Liquid Glass */
+
+@layer liquid-glass {
+  /* ============================================
+     LIQUID GLASS MATERIAL DEFINITIONS
+     ============================================ */
+
+  :root {
+    /* -- Material Thickness Scale -- */
+    /* Ultra-thin: Barely visible, subtle frost */
+    --glass-ultra-thin-bg: rgba(255, 255, 255, 0.08);
+    --glass-ultra-thin-blur: 8px;
+    --glass-ultra-thin-saturation: 120%;
+    --glass-ultra-thin-border: rgba(255, 255, 255, 0.12);
+    --glass-ultra-thin-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.05);
+
+    /* Thin: Light frost, good for overlays */
+    --glass-thin-bg: rgba(255, 255, 255, 0.12);
+    --glass-thin-blur: 16px;
+    --glass-thin-saturation: 140%;
+    --glass-thin-border: rgba(255, 255, 255, 0.18);
+    --glass-thin-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.06);
+
+    /* Regular: Standard UI chrome (toolbars, sidebars) */
+    --glass-regular-bg: rgba(255, 255, 255, 0.18);
+    --glass-regular-blur: 24px;
+    --glass-regular-saturation: 160%;
+    --glass-regular-border: rgba(255, 255, 255, 0.24);
+    --glass-regular-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 12px 24px rgba(0, 0, 0, 0.08);
+
+    /* Thick: Prominent surfaces (modals, sheets, dock) */
+    --glass-thick-bg: rgba(255, 255, 255, 0.28);
+    --glass-thick-blur: 32px;
+    --glass-thick-saturation: 180%;
+    --glass-thick-border: rgba(255, 255, 255, 0.32);
+    --glass-thick-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), 0 24px 40px rgba(0, 0, 0, 0.1);
+
+    /* Ultra-thick: Heavy modal surfaces */
+    --glass-ultra-thick-bg: rgba(255, 255, 255, 0.4);
+    --glass-ultra-thick-blur: 48px;
+    --glass-ultra-thick-saturation: 200%;
+    --glass-ultra-thick-border: rgba(255, 255, 255, 0.4);
+    --glass-ultra-thick-shadow: 0 12px 28px rgba(0, 0, 0, 0.18), 0 32px 56px rgba(0, 0, 0, 0.12);
+
+    /* Bar: System bar material */
+    --glass-bar-bg: rgba(255, 255, 255, 0.22);
+    --glass-bar-blur: 28px;
+    --glass-bar-saturation: 170%;
+    --glass-bar-border: rgba(255, 255, 255, 0.28);
+
+    /* -- Refraction & Optical Properties -- */
+    --glass-refraction-index: 1.05;
+    --glass-chromatic-aberration: 0.003;
+    --glass-edge-bend-factor: 0.15;
+    --glass-caustic-intensity: 0.08;
+
+    /* -- Animation Springs (Apple's Damping/Response) -- */
+    --spring-critical-damping: 1;
+    --spring-critical-response: 0.35;
+    --spring-momentum-damping: 0.8;
+    --spring-momentum-response: 0.35;
+    --spring-bouncy-damping: 0.6;
+    --spring-bouncy-response: 0.45;
+
+    /* -- Motion Tokens -- */
+    --motion-duration-instant: 80ms;
+    --motion-duration-fast: 150ms;
+    --motion-duration-normal: 250ms;
+    --motion-duration-slow: 350ms;
+    --motion-duration-slower: 500ms;
+
+    --motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --motion-easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
+    --motion-easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+    --motion-easing-spring-critical: cubic-bezier(0.32, 0.72, 0, 1);
+    --motion-easing-spring-momentum: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-easing-spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* -- Reduced Motion -- */
+    --motion-reduced-duration: 0.01ms;
+    --motion-reduced-easing: linear;
+  }
+
+  /* Dark mode glass materials */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --glass-ultra-thin-bg: rgba(255, 255, 255, 0.06);
+      --glass-ultra-thin-border: rgba(255, 255, 255, 0.08);
+      --glass-ultra-thin-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.2);
+
+      --glass-thin-bg: rgba(255, 255, 255, 0.1);
+      --glass-thin-border: rgba(255, 255, 255, 0.14);
+      --glass-thin-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 8px 16px rgba(0, 0, 0, 0.25);
+
+      --glass-regular-bg: rgba(255, 255, 255, 0.14);
+      --glass-regular-border: rgba(255, 255, 255, 0.18);
+      --glass-regular-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.3);
+
+      --glass-thick-bg: rgba(255, 255, 255, 0.2);
+      --glass-thick-border: rgba(255, 255, 255, 0.24);
+      --glass-thick-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 24px 40px rgba(0, 0, 0, 0.35);
+
+      --glass-ultra-thick-bg: rgba(255, 255, 255, 0.28);
+      --glass-ultra-thick-border: rgba(255, 255, 255, 0.32);
+      --glass-ultra-thick-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 32px 56px rgba(0, 0, 0, 0.4);
+
+      --glass-bar-bg: rgba(255, 255, 255, 0.16);
+      --glass-bar-border: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  /* Reduced transparency */
+  @media (prefers-reduced-transparency: reduce) {
+    :root {
+      --glass-ultra-thin-bg: rgba(255, 255, 255, 0.85);
+      --glass-ultra-thin-blur: 0;
+      --glass-thin-bg: rgba(255, 255, 255, 0.9);
+      --glass-thin-blur: 0;
+      --glass-regular-bg: rgba(255, 255, 255, 0.92);
+      --glass-regular-blur: 0;
+      --glass-thick-bg: rgba(255, 255, 255, 0.95);
+      --glass-thick-blur: 0;
+      --glass-ultra-thick-bg: rgba(255, 255, 255, 0.98);
+      --glass-ultra-thick-blur: 0;
+      --glass-bar-bg: rgba(255, 255, 255, 0.92);
+      --glass-bar-blur: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --glass-ultra-thin-bg: rgba(30, 30, 30, 0.85);
+        --glass-thin-bg: rgba(30, 30, 30, 0.9);
+        --glass-regular-bg: rgba(30, 30, 30, 0.92);
+        --glass-thick-bg: rgba(30, 30, 30, 0.95);
+        --glass-ultra-thick-bg: rgba(30, 30, 30, 0.98);
+        --glass-bar-bg: rgba(30, 30, 30, 0.92);
+      }
+    }
+  }
+
+  /* ============================================
+     LIQUID GLASS UTILITY CLASSES
+     ============================================ */
+
+  .glass-ultra-thin,
+  .glass-thin,
+  .glass-regular,
+  .glass-thick,
+  .glass-ultra-thick,
+  .glass-bar {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(var(--glass-blur, 20px)) saturate(var(--glass-saturation, 150%));
+    -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(var(--glass-saturation, 150%));
+    background-color: var(--glass-bg, var(--glass-regular-bg));
+    border: 1px solid var(--glass-border, var(--glass-regular-border));
+    box-shadow: var(--glass-shadow, var(--glass-regular-shadow));
+  }
+
+  .glass-ultra-thin {
+    --glass-bg: var(--glass-ultra-thin-bg);
+    --glass-blur: var(--glass-ultra-thin-blur);
+    --glass-saturation: var(--glass-ultra-thin-saturation);
+    --glass-border: var(--glass-ultra-thin-border);
+    --glass-shadow: var(--glass-ultra-thin-shadow);
+  }
+
+  .glass-thin {
+    --glass-bg: var(--glass-thin-bg);
+    --glass-blur: var(--glass-thin-blur);
+    --glass-saturation: var(--glass-thin-saturation);
+    --glass-border: var(--glass-thin-border);
+    --glass-shadow: var(--glass-thin-shadow);
+  }
+
+  .glass-regular {
+    --glass-bg: var(--glass-regular-bg);
+    --glass-blur: var(--glass-regular-blur);
+    --glass-saturation: var(--glass-regular-saturation);
+    --glass-border: var(--glass-regular-border);
+    --glass-shadow: var(--glass-regular-shadow);
+  }
+
+  .glass-thick {
+    --glass-bg: var(--glass-thick-bg);
+    --glass-blur: var(--glass-thick-blur);
+    --glass-saturation: var(--glass-thick-saturation);
+    --glass-border: var(--glass-thick-border);
+    --glass-shadow: var(--glass-thick-shadow);
+  }
+
+  .glass-ultra-thick {
+    --glass-bg: var(--glass-ultra-thick-bg);
+    --glass-blur: var(--glass-ultra-thick-blur);
+    --glass-saturation: var(--glass-ultra-thick-saturation);
+    --glass-border: var(--glass-ultra-thick-border);
+    --glass-shadow: var(--glass-ultra-thick-shadow);
+  }
+
+  .glass-bar {
+    --glass-bg: var(--glass-bar-bg);
+    --glass-blur: var(--glass-bar-blur);
+    --glass-saturation: var(--glass-bar-saturation);
+    --glass-border: var(--glass-bar-border);
+    --glass-shadow: var(--glass-thin-shadow);
+  }
+
+  /* ============================================
+     LIQUID GLASS REFRACTION & EDGE EFFECTS
+     ============================================ */
+
+  /* Edge refraction - simulates light bending at glass edges */
+  .glass-refract::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      transparent 40%,
+      transparent 60%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Chromatic aberration at edges */
+  .glass-chromatic::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from 0deg,
+      rgba(255, 0, 0, 0.02) 0deg,
+      rgba(0, 255, 0, 0.01) 90deg,
+      rgba(0, 0, 255, 0.02) 180deg,
+      rgba(255, 0, 0, 0.02) 360deg
+    );
+    filter: blur(1px);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: -2;
+  }
+
+  /* Caustic light patterns (subtle animated shimmer) */
+  .glass-caustic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: 
+      radial-gradient(ellipse at 20% 30%, rgba(255, 255, 255, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(255, 255, 255, 0.04) 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 60%);
+    background-size: 200% 200%;
+    animation: glass-caustic-drift 20s ease-in-out infinite;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @keyframes glass-caustic-drift {
+    0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+    25% { background-position: 100% 0%, 0% 100%, 50% 50%; }
+    50% { background-position: 100% 100%, 0% 0%, 50% 50%; }
+    75% { background-position: 0% 100%, 100% 0%, 50% 50%; }
+  }
+
+  /* Liquid edge bending - simulates surface tension at rounded corners */
+  .glass-liquid-edge {
+    mask-image: 
+      radial-gradient(circle at var(--corner-radius, 12px) var(--corner-radius, 12px), transparent calc(var(--corner-radius, 12px) - 1px), black var(--corner-radius, 12px)),
+      radial-gradient(circle at calc(100% - var(--corner-radius, 12px)) var(--corner-radius, 12px), transparent calc(var(--corner-radius, 12px) - 1px), black var(--corner-radius, 12px)),
+      radial-gradient(circle at var(--corner-radius, 12px) calc(100% - var(--corner-radius, 12px)), transparent calc(var(--corner-radius, 12px) - 1px), black var(--corner-radius, 12px)),
+      radial-gradient(circle at calc(100% - var(--corner-radius, 12px)) calc(100% - var(--corner-radius, 12px)), transparent calc(var(--corner-radius, 12px) - 1px), black var(--corner-radius, 12px));
+    mask-mode: alpha;
+    -webkit-mask-image: 
+      radial-gradient(circle at var(--corner-radius, 12px) var(--corner-radius, 12px), transparent calc(var(--corner-radius, 12px) - 1px), black var(--corner-radius, 12px)),
+      radial-gradient(circle at calc(100% - var(--corner-radius, 12px)) var(--corner-radius, 12px), transparent calc(var(--corner-radius, 12px) - 1px), black var(--corner-radius, 12px)),
+      radial-gradient(circle at var(--corner-radius, 12px) calc(100% - var(--corner-radius, 12px)), transparent calc(var(--corner-radius, 12px) - 1px), black var(--corner-radius, 12px)),
+      radial-gradient(circle at calc(100% - var(--corner-radius, 12px)) calc(100% - var(--corner-radius, 12px)), transparent calc(var(--corner-radius, 12px) - 1px), black var(--corner-radius, 12px));
+    -webkit-mask-mode: alpha;
+  }
+
+  /* Interactive glass - responds to pointer */
+  .glass-interactive {
+    transition: 
+      backdrop-filter var(--motion-duration-fast) var(--motion-easing-decelerate),
+      background-color var(--motion-duration-fast) var(--motion-easing-decelerate),
+      box-shadow var(--motion-duration-normal) var(--motion-easing-spring-critical),
+      transform var(--motion-duration-fast) var(--motion-easing-decelerate);
+  }
+
+  .glass-interactive:hover {
+    --glass-blur: calc(var(--glass-blur) * 1.15);
+    --glass-saturation: calc(var(--glass-saturation) * 1.05);
+    box-shadow: var(--glass-shadow), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  }
+
+  .glass-interactive:active {
+    transform: scale(0.98);
+    transition-duration: var(--motion-duration-instant);
+  }
+
+  /* ============================================
+     SPRING ANIMATION UTILITIES
+     ============================================ */
+
+  .spring-critical {
+    transition-timing-function: var(--motion-easing-spring-critical);
+    transition-duration: var(--motion-duration-normal);
+  }
+
+  .spring-momentum {
+    transition-timing-function: var(--motion-easing-spring-momentum);
+    transition-duration: var(--motion-duration-slow);
+  }
+
+  .spring-bouncy {
+    transition-timing-function: var(--motion-easing-spring-bouncy);
+    transition-duration: var(--motion-duration-slower);
+  }
+
+  /* Reduced motion overrides */
+  @media (prefers-reduced-motion: reduce) {
+    .spring-critical,
+    .spring-momentum,
+    .spring-bouncy,
+    .glass-interactive,
+    .glass-caustic::before {
+      transition-duration: var(--motion-reduced-duration) !important;
+      transition-timing-function: var(--motion-reduced-easing) !important;
+      animation-duration: var(--motion-reduced-duration) !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+
+  /* ============================================
+     GLASS SURFACE VARIANTS (Explicit Properties)
+     ============================================ */
+
+  /* Navigation bar / toolbar */
+  .glass-navbar {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(var(--glass-bar-blur)) saturate(var(--glass-bar-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-bar-blur)) saturate(var(--glass-bar-saturation));
+    background-color: var(--glass-bar-bg);
+    border: 1px solid var(--glass-bar-border);
+    box-shadow: var(--glass-thin-shadow);
+    border-radius: 0 0 16px 16px;
+    padding: env(safe-area-inset-top, 8px) 16px 8px;
+  }
+
+  /* Sidebar */
+  .glass-sidebar {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(var(--glass-regular-blur)) saturate(var(--glass-regular-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-regular-blur)) saturate(var(--glass-regular-saturation));
+    background-color: var(--glass-regular-bg);
+    border: 1px solid var(--glass-regular-border);
+    box-shadow: var(--glass-regular-shadow);
+    border-radius: 0;
+    border-right: 1px solid var(--glass-regular-border);
+  }
+
+  /* Modal / Sheet */
+  .glass-modal,
+  .glass-sheet {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(var(--glass-thick-blur)) saturate(var(--glass-thick-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-thick-blur)) saturate(var(--glass-thick-saturation));
+    background-color: var(--glass-thick-bg);
+    border: 1px solid var(--glass-thick-border);
+    box-shadow: var(--glass-thick-shadow);
+    border-radius: 20px;
+  }
+
+  /* Popover / Tooltip */
+  .glass-popover {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(var(--glass-thin-blur)) saturate(var(--glass-thin-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-thin-blur)) saturate(var(--glass-thin-saturation));
+    background-color: var(--glass-thin-bg);
+    border: 1px solid var(--glass-thin-border);
+    box-shadow: var(--glass-thin-shadow);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  /* Dock */
+  .glass-dock {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(var(--glass-thick-blur)) saturate(var(--glass-thick-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-thick-blur)) saturate(var(--glass-thick-saturation));
+    background-color: var(--glass-thick-bg);
+    border: 1px solid var(--glass-thick-border);
+    box-shadow: var(--glass-thick-shadow);
+    border-radius: 16px;
+    padding: 8px 12px;
+  }
+
+  /* Window chrome */
+  .glass-window {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(var(--glass-regular-blur)) saturate(var(--glass-regular-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-regular-blur)) saturate(var(--glass-regular-saturation));
+    background-color: var(--glass-regular-bg);
+    border: 1px solid var(--glass-regular-border);
+    box-shadow: var(--glass-regular-shadow);
+    border-radius: 12px;
+  }
+
+  .glass-window-titlebar {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(var(--glass-bar-blur)) saturate(var(--glass-bar-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-bar-blur)) saturate(var(--glass-bar-saturation));
+    background-color: var(--glass-bar-bg);
+    border: 1px solid var(--glass-bar-border);
+    box-shadow: var(--glass-thin-shadow);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 1px solid var(--glass-bar-border);
+  }
+
+  /* Button */
+  .glass-button {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(var(--glass-thin-blur)) saturate(var(--glass-thin-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-thin-blur)) saturate(var(--glass-thin-saturation));
+    background-color: var(--glass-thin-bg);
+    border: 1px solid var(--glass-thin-border);
+    box-shadow: var(--glass-thin-shadow);
+    border-radius: 10px;
+    padding: 8px 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: 
+      backdrop-filter var(--motion-duration-fast) var(--motion-easing-decelerate),
+      background-color var(--motion-duration-fast) var(--motion-easing-decelerate),
+      box-shadow var(--motion-duration-normal) var(--motion-easing-spring-critical),
+      transform var(--motion-duration-fast) var(--motion-easing-decelerate);
+  }
+
+  .glass-button:hover {
+    --glass-blur: calc(var(--glass-thin-blur) * 1.15);
+    --glass-saturation: calc(var(--glass-thin-saturation) * 1.05);
+    box-shadow: var(--glass-thin-shadow), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  }
+
+  .glass-button:active {
+    transform: scale(0.98);
+    transition-duration: var(--motion-duration-instant);
+  }
+
+  .glass-button:focus-visible {
+    outline: none;
+    box-shadow: 
+      var(--glass-thin-shadow),
+      0 0 0 3px rgba(10, 132, 255, 0.4);
+  }
+
+  /* Card */
+  .glass-card {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(var(--glass-regular-blur)) saturate(var(--glass-regular-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-regular-blur)) saturate(var(--glass-regular-saturation));
+    background-color: var(--glass-regular-bg);
+    border: 1px solid var(--glass-regular-border);
+    box-shadow: var(--glass-regular-shadow);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  /* Input */
+  .glass-input {
+    position: relative;
+    isolation: isolate;
+    backdrop-filter: blur(var(--glass-ultra-thin-blur)) saturate(var(--glass-ultra-thin-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-ultra-thin-blur)) saturate(var(--glass-ultra-thin-saturation));
+    background-color: var(--glass-ultra-thin-bg);
+    border: 1px solid var(--glass-thin-border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    transition: 
+      border-color var(--motion-duration-fast) var(--motion-easing-decelerate),
+      box-shadow var(--motion-duration-fast) var(--motion-easing-decelerate),
+      background-color var(--motion-duration-fast) var(--motion-easing-decelerate);
+  }
+
+  .glass-input:focus {
+    outline: none;
+    border-color: rgba(10, 132, 255, 0.5);
+    box-shadow: 
+      var(--glass-thin-shadow),
+      0 0 0 3px rgba(10, 132, 255, 0.2);
+    background: var(--glass-regular-bg);
+  }
+
+  /* ============================================
+     DEPTH LAYERING SYSTEM
+     ============================================ */
+
+  .depth-0 { z-index: 0; }    /* Base content */
+  .depth-1 { z-index: 10; }   /* Floating content */
+  .depth-2 { z-index: 100; }  /* Dropdowns, tooltips */
+  .depth-3 { z-index: 1000; } /* Modals, sheets */
+  .depth-4 { z-index: 10000; }/* System alerts */
+
+  .depth-0 { box-shadow: var(--glass-ultra-thin-shadow); }
+  .depth-1 { box-shadow: var(--glass-thin-shadow); }
+  .depth-2 { box-shadow: var(--glass-regular-shadow); }
+  .depth-3 { box-shadow: var(--glass-thick-shadow); }
+  .depth-4 { box-shadow: var(--glass-ultra-thick-shadow); }
+
+  /* ============================================
+     VIBRANCY TEXT STYLES
+     ============================================ */
+
+  .glass-text-primary {
+    color: rgba(0, 0, 0, 0.9);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+  }
+
+  .glass-text-secondary {
+    color: rgba(0, 0, 0, 0.65);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-text-tertiary {
+    color: rgba(0, 0, 0, 0.45);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.15);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .glass-text-primary {
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+    .glass-text-secondary {
+      color: rgba(255, 255, 255, 0.7);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    .glass-text-tertiary {
+      color: rgba(255, 255, 255, 0.5);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .glass-text-primary { color: inherit; text-shadow: none; font-weight: 600; }
+    .glass-text-secondary { color: inherit; text-shadow: none; font-weight: 500; opacity: 0.8; }
+    .glass-text-tertiary { color: inherit; text-shadow: none; opacity: 0.6; }
+  }
+
+  /* ============================================
+     SPECULAR HIGHLIGHTS (Light catching edges)
+    ============================================ */
+
+  .glass-specular::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent 100%
+    );
+    border-radius: inherit 12px 0 0;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  /* ============================================
+     BACKDROP FILTER FALLBACK
+   ============================================ */
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass-ultra-thin,
+    .glass-thin,
+    .glass-regular,
+    .glass-thick,
+    .glass-ultra-thick,
+    .glass-bar {
+      background-color: var(--glass-bg-fallback, rgba(255, 255, 255, 0.9));
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .glass-ultra-thin,
+      .glass-thin,
+      .glass-regular,
+      .glass-thick,
+      .glass-ultra-thick,
+      .glass-bar {
+        background-color: var(--glass-bg-fallback, rgba(30, 30, 30, 0.9));
+      }
+    }
+  }
+}
