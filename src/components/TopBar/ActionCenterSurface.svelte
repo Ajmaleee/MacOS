@@ -14,11 +14,10 @@
 </script>
 
 <section
-	class="container glass-regular glass-refract glass-chromatic glass-specular spring-critical"
+	class="container"
 	class:dark={preferences.theme.scheme === 'dark'}
 	style:grid-column="{columnStart} / span {columnSpan}"
 	style:grid-row="{rowStart} / span {rowSpan}"
-	style="--corner-radius: 12px;"
 >
 	{@render children?.()}
 </section>
@@ -31,8 +30,13 @@
 
 		position: relative;
 
-		padding: 0.75rem;
+		padding: 0.5rem;
 
-		border-radius: 0.75rem;
+		border-radius: 1.3rem;
+		background-color: hsla(var(--system-color-light-hsl), 0.38);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.4),
+			0 1px 3px rgb(0 0 0 / 0.12);
+
 	}
 </style>

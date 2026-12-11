@@ -6,23 +6,21 @@
 </script>
 
 <div
-	class="menubar-container glass-bar glass-refract glass-specular"
+	class="container"
 	use:click_outside={() => (menubar_state.active = '')}
 	use:focus_outside={() => (menubar_state.active = '')}
-	style="--corner-radius: 8px;"
 >
 	{#each Object.entries(menubar_state.menus) as [menuID, menuConfig]}
 		<div>
 			<div style:height="100%">
 				<button
-					class="menu-button glass-button glass-interactive spring-momentum"
+					class="menu-button"
 					class:default-menu={menuID === 'default'}
 					class:apple-icon-button={menuID === 'apple'}
 					style:--scale={menubar_state.active === menuID ? 1 : 0}
 					onclick={() => (menubar_state.active = menuID)}
 					onmouseover={() => menubar_state.active && (menubar_state.active = menuID)}
 					onfocus={() => (menubar_state.active = menuID)}
-					style="--corner-radius: 6px;"
 				>
 					{#if menuID === 'apple'}
 						<AppleIcon />
@@ -33,7 +31,7 @@
 			</div>
 
 			<div
-				class="menu-parent glass-popover glass-specular"
+				class="menu-parent"
 				style:visibility={menubar_state.active === menuID ? 'visible' : 'hidden'}
 				use:elevation={'menubar-menu-parent'}
 			>
@@ -44,61 +42,65 @@
 </div>
 
 <style>
-	.menubar-container {
+	.container {
 		height: 100%;
 
 		display: flex;
 		position: relative;
-		gap: 0.125rem;
-		padding: 0 0.25rem;
 	}
 
 	.menu-parent {
 		position: absolute;
-		margin-top: 2px;
-		z-index: 100;
+		margin-top: 1.5px;
 	}
 
 	.menu-button {
 		font-weight: 500;
-		font-size: 0.85rem;
 
-		border-radius: 0.375rem;
+		border-radius: 0.25rem;
 
 		position: relative;
 		z-index: 1;
 
-		padding: 0 0.625rem;
+		padding: 0 0.5rem;
 
 		height: 100%;
-		min-width: 2.5rem;
-
-		display: flex;
-		align-items: center;
-		justify-content: center;
-
-		color: var(--system-color-light-contrast);
-		text-shadow: 0 0 1px hsla(0, 0%, 0%, 0.15);
 
 		&.default-menu {
 			font-weight: 600 !important;
-			margin: 0 0.25rem;
+			margin: 0 6px;
 		}
 
-		&.apple-icon-button {
-			margin: 0 0 0 0.25rem;
-			padding: 0 0.75rem;
+		&::after {
+			content: '';
 
-			:global(svg) {
-				font-size: 1rem;
-			}
+			position: absolute;
+			top: 0;
+			left: 0;
+			z-index: -1;
+
+			height: 100%;
+			width: 100%;
+
+			border-radius: inherit;
+
+			transform: scale(var(--scale), var(--scale));
+			transform-origin: center center;
+
+			transition: transform 100ms ease;
+
+			background-color: hsla(var(--system-color-dark-hsl), 0.2);
 		}
+	}
 
-		&:focus-visible {
-			outline: none;
-			box-shadow:
-				0 0 0 2px rgba(10, 132, 255, 0.4),
-				0 0 0 4px rgba(255, 255, 255, 0.1);
+	.apple-icon-button {
+		margin: 0 0rem 0 0.5rem;
+		padding: 0 0.7rem;
+
+		display: block;
+
+		:global(svg) {
+			font-size: 1rem;
 		}
 	}
 </style>

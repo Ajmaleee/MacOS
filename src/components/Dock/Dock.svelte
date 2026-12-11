@@ -1,5 +1,8 @@
+<svelte:options runes={true} />
+
 <script lang="ts">
 	import { elevation } from '🍎/actions';
+	import { glass } from '🍎/glass/glass';
 	import { apps_config } from '🍎/configs/apps/apps-config';
 	import { apps } from '🍎/state/apps.svelte';
 	import { system_needs_update } from '🍎/state/system.svelte';
@@ -16,10 +19,16 @@
 	let dockContainerEl = $state<HTMLElement>();
 
 	$effect(() => {
+		// Due to how pointer-events: none works, if dock auto opens, you move away, it won't close automatically.
+		// So close it manually if mouse pointer goes out of the dock area.
 		if (Math.abs(mouseY - bodyHeight) > dockContainerEl?.clientHeight) {
 			untrack(() => (dock_mouse_x = null));
 		}
 
+		/**
+		 * if mouseX != null then show the dock. No matter what
+		 * When it becomes null, Then use the mouseY and bodyHeight to determine if the dock should be hidden
+		 */
 		if (dock_mouse_x !== null) {
 			untrack(() => (is_dock_hidden.value = false));
 			return;
@@ -46,11 +55,11 @@
 >
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div
-		class="dock-surface glass-dock glass-refract glass-chromatic glass-caustic glass-specular spring-critical"
+		class="dock-el"
 		class:hidden={is_dock_hidden.value}
 		onmousemove={(event) => (dock_mouse_x = event.x)}
 		onmouseleave={() => (dock_mouse_x = null)}
-		style="--corner-radius: 16px;"
+		use:glass={{ radius: 30, bezel: 20, strength: 18 }}
 	>
 		{#each Object.entries(apps_config) as [appID, config]}
 			{#if config.dock_breaks_before}
@@ -69,9 +78,9 @@
 		bottom: 0;
 
 		width: 100%;
-		height: 5.2rem;
+		height: 5.6rem;
 
-		padding: 0.4rem;
+		padding: 0.5rem 0.4rem 0.7rem;
 
 		display: flex;
 		justify-content: center;
@@ -81,54 +90,37 @@
 		}
 	}
 
-	.dock-surface {
+	.dock-el {
 		position: relative;
 
-		padding: 0.3rem;
-
-		border-radius: 1.2rem;
-
+		padding: 0.45rem 0.55rem;
+		border-radius: 1.9rem;
 		height: 100%;
 
 		display: flex;
 		align-items: flex-end;
-		gap: 0.25rem;
 
-		transition: transform 0.3s var(--motion-easing-spring-critical);
+		/* hides by sliding down, Apple style: spring out, quick in */
+		transition: transform 0.55s var(--ease-spring);
 
 		&:not(.hidden) {
 			pointer-events: auto;
 		}
 
 		&.hidden {
-			transform: translate3d(0, 200%, 0);
+			transform: translate3d(0, 160%, 0);
+			transition-duration: 0.35s;
 		}
 	}
 
 	.divider {
-		height: 70%;
-		width: 0.5px;
+		height: 78%;
+		align-self: center;
+		width: 1px;
+		border-radius: 1px;
 
-		background: linear-gradient(
-			180deg,
-			transparent 0%,
-			rgba(255, 255, 255, 0.3) 50%,
-			transparent 100%
-		);
+		background-color: hsla(var(--system-color-dark-hsl), 0.22);
 
 		margin: 0 6px;
-	}
-
-	/* Tooltip elevation */
-	:global(.dock-tooltip) {
-		position: relative;
-		isolation: isolate;
-		backdrop-filter: blur(var(--glass-thin-blur)) saturate(var(--glass-thin-saturation));
-		-webkit-backdrop-filter: blur(var(--glass-thin-blur)) saturate(var(--glass-thin-saturation));
-		background-color: var(--glass-thin-bg);
-		border: 1px solid var(--glass-thin-border);
-		box-shadow: var(--glass-thin-shadow);
-		border-radius: 14px;
-		padding: 12px;
 	}
 </style>

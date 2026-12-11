@@ -11,7 +11,7 @@
 		position,
 	} from '@neodrag/svelte';
 	import { onMount, untrack } from 'svelte';
-	import { sineInOut } from 'svelte/easing';
+	import { backOut, cubicIn } from 'svelte/easing';
 	import { elevation } from '🍎/actions';
 	import { apps_config } from '🍎/configs/apps/apps-config.ts';
 	import { rand_int } from '🍎/helpers/random.ts';
@@ -65,14 +65,26 @@
 
 		return {
 			duration,
-			easing: sineInOut,
-			css: (t) => `opacity: ${t}; transform: ${existingTransform} scale(${t})`,
+			easing: cubicIn,
+			css: (t) => `opacity: ${t}; transform: ${existingTransform}; scale: ${0.9 + 0.1 * t}; filter: blur(${(1 - t) * 6}px)`,
+		};
+	}
+
+	/** Windows bloom in: slight overshoot, a touch of blur resolving to sharp. */
+	function windowOpenTransition(
+		_: HTMLElement,
+		{ duration = preferences.reduced_motion ? 0 : 520 }: SvelteTransitionConfig = {},
+	): SvelteTransitionReturnType {
+		return {
+			duration,
+			easing: backOut,
+			css: (t) => `opacity: ${Math.min(1, t * 2.2)}; scale: ${0.86 + 0.14 * t}; filter: blur(${Math.max(0, 1 - t * 1.4) * 8}px)`,
 		};
 	}
 
 	async function maximizeApp() {
 		if (!preferences.reduced_motion) {
-			windowEl.style.transition = 'height 0.3s var(--motion-easing-spring-critical), width 0.3s var(--motion-easing-spring-critical), transform 0.3s var(--motion-easing-spring-critical)';
+			windowEl.style.transition = 'height 0.3s ease, width 0.3s ease, transform 0.3s ease';
 		}
 
 		if (!is_maximized) {
@@ -82,6 +94,7 @@
 			windowEl.style.transform = `translate(0px, 0px)`;
 
 			windowEl.style.width = `100%`;
+			// windowEl.style.height = 'calc(100vh - 1.7rem - 5.25rem)';
 			windowEl.style.height = 'calc(100vh - 1.7rem)';
 		} else {
 			dragging_enabled = true;
@@ -120,7 +133,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <section
 	role="application"
-	class="window-container glass-window glass-refract glass-chromatic glass-caustic glass-specular spring-critical"
+	class="container glass-rim"
 	class:dark={preferences.theme.scheme === 'dark'}
 	class:active={apps.active === app_id}
 	style:width="{+width / remModifier}rem"
@@ -137,40 +150,41 @@
 	])}
 	onclick={focusApp}
 	onkeydown={() => {}}
+	in:windowOpenTransition
 	out:windowCloseTransition
-	style="--corner-radius: 12px;"
 >
-	<div class="window-titlebar glass-window-titlebar glass-specular" use:elevation={'window-traffic-lights'}>
+	<div class="tl-container {app_id}" use:elevation={'window-traffic-lights'}>
 		<TrafficLights {app_id} on_maximize_click={maximizeApp} on_close_app={closeApp} />
 	</div>
 
-	<div class="window-content glass-regular glass-refract" style="--corner-radius: 0 0 12px 12px;">
-		<AppNexus {app_id} is_being_dragged={apps.is_being_dragged} />
-	</div>
+	<AppNexus {app_id} is_being_dragged={apps.is_being_dragged} />
 </section>
 
 <style>
-	.window-container {
+	.container {
 		--elevated-shadow: 0px 8.5px 10px rgba(0, 0, 0, 0.115), 0px 68px 80px rgba(0, 0, 0, 0.23);
 
 		width: 100%;
 		height: 100%;
 
 		display: grid;
-		grid-template-rows: auto 1fr;
+		grid-template-rows: 1fr;
 
 		position: absolute;
 
-		will-change: width, height, transform;
+		will-change: width, height;
+		overflow: hidden;
 
-		border-radius: 0.75rem;
+		/* Tahoe windows are rounder, concentric with the traffic lights */
+		border-radius: 1.65rem;
 		box-shadow: var(--elevated-shadow);
+		transition: box-shadow 450ms var(--ease-out);
 
 		cursor: var(--system-cursor-default), auto;
 
-		overflow: hidden;
-
 		&.active {
+			/* // --elevated-shadow: 0px 6.7px 12px rgba(0, 0, 0, 0.218), 0px 22.3px 40.2px rgba(0, 0, 0, 0.322),
+      //   0px 100px 180px rgba(0, 0, 0, 0.54); */
 			--elevated-shadow: 0px 8.5px 10px rgba(0, 0, 0, 0.28), 0px 68px 80px rgba(0, 0, 0, 0.56);
 		}
 
@@ -186,40 +200,10 @@
 		}
 	}
 
-	.window-titlebar {
-		display: flex;
-		align-items: center;
-		justify-content: flex-start;
-		gap: 0.5rem;
-
-		padding: 0.5rem 0.75rem;
-		height: 2.5rem;
-
-		border-radius: 12px 12px 0 0;
-		border-bottom: 1px solid var(--glass-bar-border);
-
-		background: var(--glass-bar-bg);
-		backdrop-filter: blur(var(--glass-bar-blur)) saturate(var(--glass-bar-saturation));
-
-		-webkit-app-region: drag;
-	}
-
-	.window-content {
-		width: 100%;
-		height: 100%;
-
-		border-radius: 0 0 12px 12px;
-
-		background: var(--glass-regular-bg);
-		backdrop-filter: blur(var(--glass-regular-blur)) saturate(var(--glass-regular-saturation));
-		border: 1px solid var(--glass-regular-border);
-		border-top: none;
-
-		overflow: hidden;
-	}
-
 	.tl-container {
-		position: relative;
+		position: absolute;
+		top: 1.15rem;
+		left: 1.3rem;
 
 		/* // Necessary, as `.container` tries to apply shadow on it */
 		box-shadow: none !important;

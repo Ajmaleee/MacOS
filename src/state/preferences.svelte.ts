@@ -15,19 +15,23 @@ export type Theme = {
 
 export const preferences = persisted('macos:preferences', {
 	reduced_motion: matchMedia('(prefers-reduced-motion)').matches,
+	/** Liquid Glass look, as in System Settings > Appearance */
+	glass_look: 'regular' as 'clear' | 'regular' | 'tinted',
 	theme: {
 		scheme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
 		primaryColor: 'blue',
 	} as Theme,
 	wallpaper: {
-		image: 'ventura-2',
-		id: 'ventura',
+		image: 'iridescence-1',
+		id: 'iridescence',
 		canControlTheme: true,
 	} as WallpaperSettings,
 });
 
 $effect.root(() => {
 	$effect(() => {
+		document.body.dataset.glass = preferences.glass_look ?? 'regular';
+
 		// Color scheme
 		const { classList } = document.body;
 		classList.remove('light', 'dark');

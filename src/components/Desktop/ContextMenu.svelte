@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { glass } from '🍎/glass/glass';
 	import { elevation } from '🍎/actions';
 	import { context_menu_config } from '🍎/configs/menu/context.menu.config.ts';
 	import { fade_out } from '🍎/helpers/fade.ts';
@@ -41,17 +42,15 @@
 
 {#if is_menu_visible}
 	<div
-		class="container glass-popover glass-refract glass-chromatic glass-specular spring-critical"
+		class="container glass-dense"
 		class:dark={preferences.theme.scheme === 'dark'}
 		style:transform="translate({x_pos}px, {y_pos}px)"
 		out:fade_out
 		use:elevation={'context-menu'}
-		style="--corner-radius: 12px;"
+		use:glass={{ radius: 18, bezel: 14, strength: 11 }}
 	>
 		{#each Object.values(context_menu_config.default) as contents}
-			<button class="menu-item glass-button glass-interactive spring-momentum" style="--corner-radius: 8px;">
-				{contents.title}
-			</button>
+			<button class="menu-item">{contents.title}</button>
 
 			{#if contents.breakAfter}
 				<div class="divider"></div>
@@ -62,11 +61,12 @@
 
 <style>
 	.container {
+		--additional-shadow: 0 0 0 0 white;
 		display: block;
 
 		min-width: 16rem;
 
-		padding: 0.5rem;
+		padding: 0.4rem;
 
 		position: fixed;
 		top: 0;
@@ -75,55 +75,49 @@
 		-webkit-font-smoothing: antialiased;
 		user-select: none;
 
-		border-radius: 0.5rem;
+		border-radius: 1.15rem;
 
-		z-index: 1000;
+		* {
+			-webkit-font-smoothing: antialiased;
+		}
 	}
 
 	.menu-item {
 		--alpha: 1;
 
 		display: flex;
-		align-items: center;
 		justify-content: flex-start;
 
 		width: 100%;
 
-		padding: 0.5rem 0.75rem;
-		margin: 0.125rem 0.25rem;
+		padding: 0.3rem 0.4rem;
+		margin: 0.2rem 0;
 
-		letter-spacing: 0.3px;
+		letter-spacing: 0.4px;
 		font-weight: 400;
-		font-size: 0.875rem;
-		font-family: var(--system-font-family);
+		font-size: 0.9rem;
 
-		border-radius: 0.5rem;
+		border-radius: 0.7rem;
+		padding: 0.3rem 0.7rem;
 
 		backface-visibility: hidden;
-		transition:
-			background-color var(--motion-duration-fast) var(--motion-easing-decelerate),
-			color var(--motion-duration-fast) var(--motion-easing-decelerate);
+		transition: none;
 
-		color: var(--glass-text-primary);
+		color: hsla(var(--system-color-dark-hsl), var(--alpha));
 
 		&:hover,
 		&:focus-visible {
-			background: var(--system-color-primary);
+			background-color: var(--system-color-primary);
 			color: var(--system-color-primary-contrast);
 		}
 	}
 
 	.divider {
 		width: 100%;
-		height: 0.5px;
+		height: 0.2px;
 
-		background: linear-gradient(
-			90deg,
-			transparent 0%,
-			rgba(255, 255, 255, 0.3) 50%,
-			transparent 100%
-		);
+		background-color: hsla(var(--system-color-dark-hsl), 0.2);
 
-		margin: 0.25rem 0;
+		margin: 2px 0;
 	}
 </style>

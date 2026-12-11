@@ -6,6 +6,7 @@
 	import TransitionMaskedIcon from '~icons/mdi/transition-masked';
 	import NotchIcon from '~icons/pepicons/smartphone-notch';
 
+	import { glass } from '🍎/glass/glass';
 	import { colors } from '🍎/configs/theme/colors.config';
 	import { wallpapers_config } from '🍎/configs/wallpapers/wallpaper.config';
 	import { apps } from '🍎/state/apps.svelte.ts';
@@ -51,11 +52,11 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <section
-	class="container glass-thick glass-refract glass-chromatic glass-caustic glass-specular spring-critical"
+	class="container glass-dense"
 	class:dark={preferences.theme.scheme === 'dark'}
 	tabindex={-1}
 	bind:this={containerEl}
-	style="--corner-radius: 16px;"
+	use:glass={{ radius: 28, bezel: 22, strength: 20 }}
 >
 	<!-- Main controls: Wifi, Bluetooth, Airdrop -->
 	<ActionCenterSurface
@@ -65,7 +66,7 @@
 		]}
 	>
 		<ActionCenterTile grid={[1, 1]} onclick={toggleTheme}>
-			<span class="toggle-icon glass-button glass-interactive spring-momentum" class:filled={preferences.theme.scheme === 'dark'} style="--corner-radius: 12px;">
+			<span class="toggle-icon" class:filled={preferences.theme.scheme === 'dark'}>
 				<DarkMode />
 			</span>
 			Dark mode
@@ -79,7 +80,7 @@
 		]}
 	>
 		<ActionCenterTile grid={[1, 1]} onclick={toggleMotionPreference}>
-			<span class="toggle-icon glass-button glass-interactive spring-momentum" class:filled={!preferences.reduced_motion} style="--corner-radius: 12px;">
+			<span class="toggle-icon" class:filled={!preferences.reduced_motion}>
 				<TransitionMaskedIcon />
 			</span>
 			Animations
@@ -94,17 +95,15 @@
 	>
 		<ActionCenterTile grid={[1, 1]} role="region">
 			<div class="color-picker">
-				<p class="glass-text-secondary">System Color</p>
+				<p>System Color</p>
 				<div class="color-palette">
 					{#each Object.keys(colors) as colorID}
 						{@const { contrastHsl, hsl } = colors[colorID][preferences.theme.scheme]}
 
 						<button
-							class="glass-button glass-interactive spring-bouncy"
 							style:--color-hsl={hsl}
 							style:--color-contrast-hsl={contrastHsl}
 							onclick={() => (preferences.theme.primaryColor = colorID)}
-							style="--corner-radius: 50%;"
 						>
 							{#if preferences.theme.primaryColor === colorID}
 								<CheckedIcon />
@@ -125,15 +124,35 @@
 		<ActionCenterTile grid={[1, 1]} onclick={openWallpapersApp}>
 			<div class="wallpaper-tile">
 				<img
-					class="wallpaper-thumbnail glass-interactive spring-momentum"
+					class="wallpaper-thumbnail"
 					src={wallpapers_config[preferences.wallpaper.id].thumbnail}
 					alt="Current wallpaper"
-					style="--corner-radius: 12px;"
 				/>
 
 				<div class="wallpaper-info">
-					<h3 class="glass-text-primary">{wallpapers_config[preferences.wallpaper.id].name}</h3>
-					<p class="glass-text-tertiary">{wallpapers_config[preferences.wallpaper.id].type} wallpaper</p>
+					<h3>{wallpapers_config[preferences.wallpaper.id].name}</h3>
+					<p>{wallpapers_config[preferences.wallpaper.id].type} wallpaper</p>
+				</div>
+			</div>
+		</ActionCenterTile>
+	</ActionCenterSurface>
+
+	<ActionCenterSurface
+		grid={[
+			[1, 12],
+			[10, 2],
+		]}
+	>
+		<ActionCenterTile grid={[1, 1]} role="region">
+			<div class="look-picker">
+				<p>Liquid Glass</p>
+				<div class="segmented">
+					{#each ['clear', 'regular', 'tinted'] as look}
+						<button
+							class:on={(preferences.glass_look ?? 'regular') === look}
+							onclick={() => (preferences.glass_look = look as any)}>{look}</button
+						>
+					{/each}
 				</div>
 			</div>
 		</ActionCenterTile>
@@ -147,7 +166,7 @@
 	>
 		<ActionCenterTile grid={[1, 1]} onclick={toggleNotch}>
 			<div class="notch-tile">
-				<span class="toggle-icon glass-button glass-interactive spring-momentum" class:filled={should_show_notch.value} style="--corner-radius: 12px;">
+				<span class="toggle-icon" class:filled={should_show_notch.value}>
 					<NotchIcon />
 				</span>
 				Notch
@@ -173,11 +192,7 @@
 
 		user-select: none;
 
-		border-radius: 1rem;
-
-		&.dark {
-			--border-size: 0.5px;
-		}
+		border-radius: 1.8rem;
 	}
 
 	.toggle-icon {
@@ -240,7 +255,7 @@
 
 			object-fit: cover;
 
-			border-radius: 0.5rem;
+			border-radius: 0.9rem;
 		}
 
 		h3 {
@@ -290,6 +305,38 @@
 				&:focus-visible {
 					box-shadow: 0 0 0 0.2rem hsla(var(--color-hsl), 0.25);
 				}
+			}
+		}
+	}
+
+	.look-picker {
+		width: 100%;
+		display: grid;
+		gap: 0.45rem;
+		padding: 0.15rem 0.25rem;
+
+		.segmented {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			padding: 3px;
+			border-radius: 999px;
+			background: hsla(var(--system-color-dark-hsl), 0.1);
+		}
+
+		button {
+			padding: 0.28rem 0;
+			border-radius: 999px;
+			font-size: 0.75rem;
+			font-weight: 500;
+			text-transform: capitalize;
+			color: var(--system-color-dark);
+			transition:
+				background-color 250ms var(--ease-out),
+				box-shadow 250ms var(--ease-out);
+
+			&.on {
+				background: hsla(var(--system-color-light-hsl), 0.85);
+				box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 			}
 		}
 	}

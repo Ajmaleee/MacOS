@@ -28,6 +28,7 @@
 	import { sineInOut } from 'svelte/easing';
 	import { spring, tweened } from 'svelte/motion';
 	import { elevation } from '🍎/actions';
+	import { glass } from '🍎/glass/glass';
 	import { apps_config } from '🍎/configs/apps/apps-config.ts';
 	import { apps, type AppID } from '🍎/state/apps.svelte.ts';
 	import { preferences } from '🍎/state/preferences.svelte.ts';
@@ -47,14 +48,15 @@
 	let distance = $state(beyond_the_distance_limit);
 
 	const width_px = spring(baseWidth, {
-		damping: 0.5,
-		stiffness: 0.15,
+		damping: 0.47,
+		stiffness: 0.12,
 	});
 
 	const get_width_from_distance = interpolate(distanceInput, widthOutput);
 
 	$effect(() => {
 		distance;
+
 		untrack(() => ($width_px = get_width_from_distance(distance)));
 	});
 
@@ -62,7 +64,13 @@
 	function animate() {
 		if (image_el && mouse_x !== null) {
 			const rect = image_el.getBoundingClientRect();
+
+			// get the x coordinate of the img DOMElement's center
+			// the left x coordinate plus the half of the width
 			const img_center_x = rect.left + rect.width / 2;
+
+			// difference between the x coordinate value of the mouse pointer
+			// and the img center x coordinate value
 			const distance_delta = mouse_x - img_center_x;
 			distance = distance_delta;
 			return;
@@ -84,19 +92,24 @@
 		external_action: externalAction,
 	} = $derived(apps_config[app_id]);
 
+	// Spring animation for the click animation
 	const appOpenIconBounceTransform = tweened(0, {
 		duration: 400,
 		easing: sineInOut,
 	});
 
 	async function bounceEffect() {
+		// Animate the icon
 		await appOpenIconBounceTransform.set(-40);
+
+		// Now animate it back to its place
 		appOpenIconBounceTransform.set(0);
 	}
 
 	async function openApp(e: MouseEvent) {
 		if (!shouldOpenWindow) return externalAction?.(e);
 
+		// For the bounce animation
 		const isAppAlreadyOpen = apps.open[app_id];
 
 		apps.open[app_id] = true;
@@ -119,19 +132,15 @@
 	});
 </script>
 
-<button
-	onclick={openApp}
-	aria-label="Launch {title} app"
-	class="dock-item glass-button glass-interactive spring-momentum {app_id}"
-	style="--corner-radius: 10px;"
->
+<button onclick={openApp} aria-label="Launch {title} app" class="dock-open-app-button {app_id}">
 	<p
-		class="tooltip glass-popover glass-specular"
+		class="tooltip glass-dense"
 		class:tooltip-enabled={!apps.is_being_dragged}
 		class:dark={preferences.theme.scheme === 'dark'}
 		style:top={preferences.reduced_motion ? '-50px' : '-35%'}
 		style:transform="translate(0, {$appOpenIconBounceTransform}px)"
 		use:elevation={'dock-tooltip'}
+		use:glass={{ radius: 12, bezel: 9, strength: 9 }}
 	>
 		{title}
 	</p>
@@ -146,10 +155,10 @@
 		/>
 	</span>
 
-	<div class="dot glass-specular" style:--opacity={+apps.open[app_id]}></div>
+	<div class="dot" style:--opacity={+apps.open[app_id]}></div>
 
 	{#if show_pwa_badge}
-		<div class="pwa-badge glass-button spring-bouncy" style:transform="scale({$width_px / baseWidth})">1</div>
+		<div class="pwa-badge" style:transform="scale({$width_px / baseWidth})">1</div>
 	{/if}
 </button>
 
@@ -165,7 +174,6 @@
 		position: relative;
 
 		border-radius: 0.5rem;
-		min-width: 3.6rem;
 
 		&:hover,
 		&:focus-visible {
@@ -178,7 +186,6 @@
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			padding-bottom: 0.25rem;
 		}
 	}
 
@@ -186,56 +193,42 @@
 		white-space: nowrap;
 
 		position: absolute;
-		bottom: 100%;
 		left: 50%;
-		transform: translateX(-50%);
+		translate: -50% 0;
 
-		padding: 0.5rem 0.75rem;
-		border-radius: 0.5rem;
+		padding: 0.42rem 0.8rem;
+		border-radius: 0.85rem;
 
 		color: var(--system-color-light-contrast);
 		font-family: var(--system-font-family);
 		font-weight: 500;
-		font-size: 0.8rem;
-		letter-spacing: 0.3px;
+		font-size: 0.85rem;
+		letter-spacing: 0.1px;
 
 		display: none;
-
-		&.dark {
-			background: var(--glass-popover-bg);
-			backdrop-filter: blur(var(--glass-popover-blur)) saturate(var(--glass-popover-saturation));
-			border: 1px solid var(--glass-popover-border);
-			box-shadow: var(--glass-thin-shadow);
-		}
 	}
 
 	.dot {
-		height: 5px;
-		width: 5px;
+		height: 4px;
+		width: 4px;
 
-		margin: 0 0 0.25rem 0;
+		margin: 0px;
 
 		border-radius: 50%;
 
-		background: linear-gradient(
-			180deg,
-			var(--system-color-primary) 0%,
-			color-mix(in srgb, var(--system-color-primary) 70%, black) 100%
-		);
-
-		box-shadow:
-			0 0 8px var(--system-color-primary),
-			0 0 16px var(--system-color-primary);
+		background-color: var(--system-color-dark);
 
 		opacity: var(--opacity);
-		transition: opacity var(--motion-duration-fast) var(--motion-easing-decelerate);
+		transition: opacity 300ms var(--ease-out);
 	}
-
 	.pwa-badge {
 		position: absolute;
 		top: 1px;
 		right: -1px;
 
+		background-color: rgba(248, 58, 58, 0.85);
+
+		box-shadow: hsla(var(--system-color-dark-hsl), 0.4) 0px 0.5px 2px;
 		border-radius: 50%;
 
 		pointer-events: none;
@@ -250,18 +243,7 @@
 		text-align: center;
 		color: white;
 
-		font-size: 0.75rem;
+		font-size: 1rem;
 		line-height: 1.5;
-		font-weight: 600;
-
-		background: linear-gradient(
-			135deg,
-			#f83a3a 0%,
-			#c62828 100%
-		);
-
-		box-shadow:
-			0 2px 8px rgba(248, 58, 58, 0.4),
-			inset 0 1px 0 rgba(255, 255, 255, 0.2);
 	}
 </style>

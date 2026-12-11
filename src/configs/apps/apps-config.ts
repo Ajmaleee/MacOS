@@ -1,4 +1,5 @@
 import { create_app_config } from '🍎/helpers/create-app-config.ts';
+import { author } from '../author.config.ts';
 
 const wallpapers = create_app_config({
 	title: 'Wallpapers',
@@ -52,7 +53,7 @@ const systemPreferences = create_app_config({
 });
 
 const purusTwitter = create_app_config({
-	title: `About the Developer`,
+	title: `About ${author.handle}`,
 	resizable: true,
 
 	dock_breaks_before: true,
@@ -62,11 +63,11 @@ const purusTwitter = create_app_config({
 });
 
 const viewSource = create_app_config({
-	title: `View Source`,
+	title: `Source`,
 	resizable: true,
 
 	should_open_window: false,
-	external_action: () => window.open('https://github.com/puruvj/macos-web', '_blank'),
+	external_action: () => author.repo_url && window.open(author.repo_url, '_blank'),
 });
 
 const appstore = create_app_config({

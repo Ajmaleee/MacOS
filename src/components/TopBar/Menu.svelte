@@ -1,14 +1,17 @@
 <script lang="ts">
+	import { glass } from '🍎/glass/glass';
 	import { preferences } from '🍎/state/preferences.svelte.ts';
 
 	const { menu }: { menu: any } = $props();
 </script>
 
-<section class="container glass-popover glass-refract glass-chromatic glass-specular spring-critical" class:dark={preferences.theme.scheme === 'dark'} style="--corner-radius: 12px;">
+<section
+	class="container glass-dense"
+	class:dark={preferences.theme.scheme === 'dark'}
+	use:glass={{ radius: 18, bezel: 14, strength: 11 }}
+>
 	{#each Object.entries(menu) as Array<[any, any]> as [_, val]}
-		<button class="menu-item glass-button glass-interactive spring-momentum" disabled={val.disabled} style="--corner-radius: 8px;">
-			{val.title}
-		</button>
+		<button class="menu-item" disabled={val.disabled}>{val.title}</button>
 		{#if val.breakAfter}
 			<div class="divider"></div>
 		{/if}
@@ -17,6 +20,9 @@
 
 <style>
 	.container {
+		/* // Initial invisible border */
+		--additional-box-shadow: 0 0 0 0 white;
+
 		display: block;
 
 		min-width: 16rem;
@@ -27,43 +33,41 @@
 		position: relative;
 
 		user-select: none;
+
+		border-radius: 1.15rem;
+		padding: 0.4rem;
 	}
 
 	.menu-item {
 		--alpha: 1;
 
 		display: flex;
-		align-items: center;
 		justify-content: flex-start;
 
 		width: 100%;
 
-		padding: 0.5rem 0.75rem;
-		margin: 0.125rem 0.25rem;
+		padding: 0.2rem 0.4rem;
+		margin: 0.1rem;
 
-		letter-spacing: 0.3px;
+		letter-spacing: 0.4px;
 		font-weight: 400 !important;
-		font-size: 0.875rem !important;
-		font-family: var(--system-font-family);
+		font-size: 0.9rem !important;
 
-		border-radius: 0.5rem;
+		border-radius: 0.7rem;
+		padding: 0.3rem 0.7rem;
 
-		transition:
-			background-color var(--motion-duration-fast) var(--motion-easing-decelerate),
-			color var(--motion-duration-fast) var(--motion-easing-decelerate);
+		transition: none;
 
-		color: var(--glass-text-primary);
+		color: hsla(var(--system-color-dark-hsl), var(--alpha));
 
 		&:disabled {
 			--alpha: 0.5;
-			opacity: 0.5;
-			pointer-events: none;
 		}
 
 		&:not(:disabled) {
 			&:hover,
 			&:focus-visible {
-				background: var(--system-color-primary);
+				background-color: var(--system-color-primary);
 				color: var(--system-color-primary-contrast);
 				font-weight: 500 !important;
 			}
@@ -72,15 +76,10 @@
 
 	.divider {
 		width: 100%;
-		height: 0.5px;
+		height: 1px;
 
-		background: linear-gradient(
-			90deg,
-			transparent 0%,
-			rgba(255, 255, 255, 0.3) 50%,
-			transparent 100%
-		);
+		background-color: hsla(var(--system-color-dark-hsl), 0.14);
 
-		margin: 0.25rem 0;
+		margin: 4px 0;
 	}
 </style>

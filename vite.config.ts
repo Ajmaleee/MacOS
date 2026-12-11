@@ -3,12 +3,8 @@ import UnpluginIcons from 'unplugin-icons/vite';
 import { defineConfig } from 'vite';
 import { imagetools } from 'vite-imagetools';
 import { VitePWA } from 'vite-plugin-pwa';
-import path from 'path';
-import { fileURLToPath } from 'url';
 
 import { prefetch } from './prefetch-plugin';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
 	plugins: [
@@ -31,10 +27,10 @@ export default defineConfig({
 				'**/*.mp3',
 			],
 			manifest: {
-				name: 'macOS Web — Liquid Glass Edition',
-				short_name: 'macOS Web',
-				theme_color: '#0a85ff',
-				description: 'macOS desktop experience in the browser — rebuilt with Apple\'s Liquid Glass design language.',
+				name: 'Tahoe Web',
+				short_name: 'Tahoe Web',
+				theme_color: '#ffffff',
+				description: 'A liquid-glass macOS Tahoe desktop for the web, by ajmaleee__',
 				icons: [
 					{
 						src: 'app-icons/finder/128.png',
@@ -69,7 +65,7 @@ export default defineConfig({
 	],
 	resolve: {
 		alias: {
-			'🍎': path.resolve(__dirname, './src'),
+			'🍎': new URL('./src/', import.meta.url).pathname,
 		},
 	},
 	// Vite 8 (Rolldown) minifies JS with its built-in minifier and CSS with

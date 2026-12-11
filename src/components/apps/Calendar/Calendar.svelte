@@ -22,35 +22,35 @@
 	}
 </script>
 
-<section class="container glass-regular glass-refract glass-chromatic glass-specular" class:dark={preferences.theme.scheme === 'dark'} style="--corner-radius: 0 0 12px 12px;">
-	<header class="app-window-drag-handle glass-window-titlebar glass-specular" style="--corner-radius: 12px 12px 0 0;"></header>
+<section class="container" class:dark={preferences.theme.scheme === 'dark'}>
+	<header class="app-window-drag-handle titlebar"></header>
 
 	<section class="main-area">
-		<div class="calendar-header glass-thin glass-liquid-edge glass-specular spring-critical" style="--corner-radius: 10px;">
+		<div class="calendar-header">
 			<div>
-				<span class="month glass-text-primary">{format(selected_date, 'MMMM')}</span>
-				<span class="year glass-text-tertiary">{format(selected_date, 'yyyy')}</span>
+				<span class="month">{format(selected_date, 'MMMM')}</span>
+				<span class="year">{format(selected_date, 'yyyy')}</span>
 			</div>
 
 			<div class="control-buttons">
-				<button class="glass-button glass-interactive spring-momentum" onclick={goPreviousMonth} style="--corner-radius: 8px;">
+				<button onclick={goPreviousMonth}>
 					<LeftArrow />
 				</button>
-				<button class="glass-button glass-interactive spring-momentum" onclick={goToToday} style="--corner-radius: 8px;">Today</button>
-				<button class="glass-button glass-interactive spring-momentum" onclick={goNextMonth} style="--corner-radius: 8px;">
+				<button onclick={goToToday}>Today</button>
+				<button onclick={goNextMonth}>
 					<RightArrow />
 				</button>
 			</div>
 		</div>
 
 		{#if view === 'year'}
-			<div class="glass-card" style="--corner-radius: 12px;"></div>
+			<div></div>
 		{:else if view === 'month'}
 			<MonthView {selected_date} />
 		{:else if view === 'week'}
-			<div class="glass-card" style="--corner-radius: 12px;"></div>
+			<div></div>
 		{:else}
-			<div class="glass-card" style="--corner-radius: 12px;"></div>
+			<div></div>
 		{/if}
 	</section>
 </section>
@@ -59,16 +59,21 @@
 	.container {
 		--title-bar-height: 2.5rem;
 
+		background-color: var(--system-color-light);
+
 		border-radius: inherit;
 
 		overflow: hidden;
 
-		display: flex;
-		flex-direction: column;
+		&.dark {
+			box-shadow:
+				inset 0 0 0 0.9px hsla(var(--system-color-dark-hsl), 0.2),
+				0 0 0 1.5px hsla(var(--system-color-light-hsl), 0.5);
+		}
 	}
 
 	.titlebar {
-		padding: 0.5rem 0.75rem;
+		padding: 1rem 1rem;
 
 		width: 100%;
 		height: var(--title-bar-height);
@@ -79,7 +84,7 @@
 	}
 
 	.main-area {
-		color: var(--glass-text-primary);
+		color: var(--system-color-light-contrast);
 
 		margin-top: var(--title-bar-height);
 
@@ -90,7 +95,6 @@
 
 		display: flex;
 		flex-direction: column;
-		flex: 1;
 	}
 
 	.calendar-header {
@@ -98,40 +102,47 @@
 		align-items: center;
 		justify-content: space-between;
 
-		padding: 0.75rem 1rem;
-		margin: 1rem;
-
-		background: var(--glass-thin-bg);
-		backdrop-filter: blur(var(--glass-thin-blur)) saturate(var(--glass-thin-saturation));
-		border: 1px solid var(--glass-thin-border);
+		padding: 10px;
 	}
 
 	.month {
 		font-size: 1.5rem;
-		font-weight: 600;
-		letter-spacing: -0.02em;
+		font-weight: bold;
 	}
 
 	.year {
-		font-size: 1rem;
-		font-weight: 400;
-		margin-left: 0.5rem;
+		font-size: 1.5rem;
 	}
 
 	.control-buttons {
 		display: flex;
-		align-items: center;
+		align-items: flex-end;
 		justify-content: center;
-		gap: 0.375rem;
 
 		button {
-			font-weight: 500;
-			font-size: 0.85rem;
-			height: 2rem;
-			padding: 0 0.75rem;
+			--bgcolor: hsla(var(--system-color-light-hsl), 0.5);
+
+			border-radius: 0.375rem;
+			box-shadow: hsla(var(--system-color-dark-hsl), 0.4) 0px 0.5px 2px;
+
+			background-color: var(--bgcolor);
+
+			color: var(--system-color-dark);
+			fill: var(--system-color-dark);
+			font-weight: bold;
+
+			padding: 0.2rem 0.5rem;
+			margin: 0 0.05rem;
+
+			height: 1.3rem;
 
 			:global(svg) {
-				font-size: 1.1rem;
+				font-size: 1.2rem;
+			}
+
+			:global(body.dark) & {
+				--bgcolor: var(--system-color-grey-800);
+				box-shadow: 0 0 white;
 			}
 		}
 	}

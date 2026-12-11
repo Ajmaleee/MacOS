@@ -18,19 +18,18 @@
 </script>
 
 {#if !(hidden_splash_screen || import.meta.env.DEV)}
-	<div out:fade_out={{ duration: 500 }} class="splash-screen glass-ultra-thick glass-refract glass-chromatic glass-caustic" use:elevation={'bootup-screen'}>
-		<AppleIcon class="glass-specular" />
+	<div out:fade_out={{ duration: 500 }} class="splash-screen" use:elevation={'bootup-screen'}>
+		<AppleIcon />
 
 		<div
-			class="progress glass-ultra-thin glass-liquid-edge"
+			class="progress"
 			role="progressbar"
 			aria-valuenow={100 - $progress_val}
 			aria-valuemin={0}
 			aria-valuemax={100}
-			aria-valuetext="Loading up macOS Web"
-			style="--corner-radius: 50px;"
+			aria-valuetext="Starting Tahoe Web"
 		>
-			<div class="indicator glass-specular spring-bouncy" style:translate="-{$progress_val}% 0" style="--corner-radius: 50px;"></div>
+			<div class="indicator" style:translate="-{$progress_val}% 0"></div>
 		</div>
 	</div>
 {/if}
@@ -59,16 +58,11 @@
 
 		animation-fill-mode: forwards;
 
-		background: radial-gradient(
-			ellipse at center,
-			rgba(20, 20, 30, 1) 0%,
-			rgba(0, 0, 0, 1) 100%
-		);
+		background-color: #000;
 
 		:global(svg) {
 			font-size: 100px;
 			color: white;
-			filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.3));
 		}
 	}
 
@@ -76,21 +70,15 @@
 		border-radius: 50px;
 
 		height: 4px;
-		width: 200px;
+		width: 150px;
 
 		overflow-x: hidden;
+
+		background-color: var(--system-color-grey-800);
 	}
 
 	.indicator {
-		background: linear-gradient(
-			90deg,
-			var(--system-color-primary) 0%,
-			color-mix(in srgb, var(--system-color-primary) 70%, white) 100%
-		);
-
-		box-shadow:
-			0 0 8px var(--system-color-primary),
-			0 0 16px var(--system-color-primary);
+		background-color: var(--system-color-grey-100);
 
 		border-radius: inherit;
 

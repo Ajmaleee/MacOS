@@ -4,12 +4,14 @@
 	}: {
 		is_being_dragged: boolean;
 	} = $props();
+
+	$inspect(is_being_dragged);
 </script>
 
-<section class="container glass-regular glass-refract glass-chromatic" style="--corner-radius: 0 0 12px 12px;">
-	<header class="app-window-drag-handle glass-window-titlebar glass-specular" style="--corner-radius: 12px 12px 0 0;"></header>
+<section class="container">
+	<header class="app-window-drag-handle"></header>
 
-	<div class="editor-container glass-ultra-thin glass-liquid-edge" style="--corner-radius: 0 0 12px 12px;">
+	<div>
 		<iframe
 			src="https://stackblitz.com/github/puruvj/macos-web?embed=1&file=src/components/Desktop/Desktop.svelte&hideNavigation=1&theme=dark&view=editor"
 			title="VS Code for macOS Web"
@@ -19,16 +21,13 @@
 
 <style>
 	.container {
+		background-color: #202327;
 		padding: 1px;
 
 		border-radius: inherit;
 
 		display: grid;
 		grid-template-rows: auto 1fr;
-
-		background: var(--glass-regular-bg);
-		backdrop-filter: blur(var(--glass-regular-blur)) saturate(var(--glass-regular-saturation));
-		border: 1px solid var(--glass-regular-border);
 	}
 
 	iframe {
@@ -36,12 +35,10 @@
 		height: 100%;
 
 		border-radius: 0 0 0.75rem 0.75rem;
-		border: none;
-		background: transparent;
 	}
 
 	header {
-		padding: 0.5rem 0.75rem;
+		padding: 0.9rem;
 	}
 
 	:global(.tl-container.vscode) {

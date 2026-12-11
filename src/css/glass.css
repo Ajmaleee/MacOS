@@ -1,0 +1,195 @@
+/* ================================================================
+   Liquid Glass material
+   The optics (refraction) come from src/glass/glass.ts, which sets
+   --glass-filter. Everything below is the "dressing": tint, rim light,
+   thickness shading. Browsers without backdrop-filter:url() simply get
+   the blur + rim, which already reads as glass.
+   ================================================================ */
+
+:root {
+	--glass-filter: ;
+	--glass-angle: -45deg;
+
+	--ease-spring: linear(0, 0.0978, 0.3028, 0.5243, 0.7152, 0.8578, 0.9521, 1.0063, 1.0316, 1.0384, 1.035, 1.0272, 1.0187, 1.0113, 1.0057, 1.002, 0.9998, 0.9988, 0.9985, 0.9986, 0.9989, 0.9993, 0.9996, 0.9998, 0.9999, 1, 1, 1.0001, 1.0001, 1, 1, 1, 1, 1, 1);
+	--ease-bounce: linear(0, 0.1348, 0.4165, 0.707, 0.9314, 1.0664, 1.1214, 1.1208, 1.0911, 1.0532, 1.0203, 0.9981, 0.9868, 0.9841, 0.9865, 0.9911, 0.9957, 0.9991, 1.0012, 1.002, 1.0019, 1.0014, 1.0008, 1.0003, 0.9999, 0.9998, 0.9997, 0.9998, 0.9999, 0.9999, 1, 1, 1, 1, 1);
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-standard: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body {
+	/* Regular, light */
+	--glass-tint: 255 255 255;
+	--glass-tint-a: 0.16;
+	--glass-blur: 5px;
+	--glass-sat: 1.8;
+	--glass-bright: 1.06;
+	--glass-rim: 255 255 255;
+	--glass-rim-a: 0.95;
+	--glass-ink: 20 22 30;
+	--glass-shadow: 0 0 0;
+}
+
+body.dark {
+	--glass-tint: 28 30 38;
+	--glass-tint-a: 0.26;
+	--glass-bright: 0.92;
+	--glass-rim-a: 0.7;
+	--glass-ink: 255 255 255;
+}
+
+/* Clear: almost no tint or frost, the refraction does the talking */
+body[data-glass='clear'] {
+	--glass-tint-a: 0.05;
+	--glass-blur: 1.5px;
+	--glass-sat: 1.5;
+}
+body.dark[data-glass='clear'] {
+	--glass-tint-a: 0.1;
+}
+
+/* Tinted: a denser, more legible slab */
+body[data-glass='tinted'] {
+	--glass-tint-a: 0.34;
+	--glass-blur: 14px;
+	--glass-sat: 2;
+}
+body.dark[data-glass='tinted'] {
+	--glass-tint-a: 0.5;
+}
+
+.glass {
+	position: relative;
+	isolation: isolate;
+
+	background: rgb(var(--glass-tint) / var(--glass-tint-a));
+
+	backdrop-filter: var(--glass-filter) blur(var(--glass-blur)) saturate(var(--glass-sat))
+		brightness(var(--glass-bright));
+	-webkit-backdrop-filter: blur(calc(var(--glass-blur) + 8px)) saturate(var(--glass-sat))
+		brightness(var(--glass-bright));
+
+	/* thickness: light pooling along the lit rim, darker volume under it */
+	box-shadow:
+		inset 0 1px 1px rgb(255 255 255 / 0.5),
+		inset 0 -1px 1px rgb(255 255 255 / 0.18),
+		inset 0 0 22px rgb(255 255 255 / 0.07),
+		0 1px 2px rgb(var(--glass-shadow) / 0.18),
+		0 12px 36px rgb(var(--glass-shadow) / 0.22);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+	.glass {
+		-webkit-backdrop-filter: var(--glass-filter) blur(var(--glass-blur)) saturate(var(--glass-sat))
+			brightness(var(--glass-bright));
+	}
+}
+
+/* Specular rim: two lobes, facing the light and opposite it, like real bevelled glass */
+.glass::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	padding: 1.2px;
+	border-radius: inherit;
+	pointer-events: none;
+
+	background: conic-gradient(
+		from var(--glass-angle),
+		rgb(var(--glass-rim) / var(--glass-rim-a)),
+		rgb(var(--glass-rim) / 0.06) 22%,
+		rgb(var(--glass-rim) / 0.04) 40%,
+		rgb(var(--glass-rim) / 0.5) 50%,
+		rgb(var(--glass-rim) / 0.04) 62%,
+		rgb(var(--glass-rim) / 0.06) 78%,
+		rgb(var(--glass-rim) / var(--glass-rim-a))
+	);
+	mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	mask-composite: exclude;
+	-webkit-mask-composite: xor;
+}
+
+/* Soft sheen that drifts with the light, the "liquid" in Liquid Glass */
+.glass::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	background: radial-gradient(
+		120% 90% at 50% -20%,
+		rgb(255 255 255 / 0.2),
+		rgb(255 255 255 / 0) 55%
+	);
+	opacity: 0.8;
+}
+
+/* Dense: text-bearing surfaces (menus, tooltips, dialogs) get more frost for legibility */
+.glass-dense {
+	--glass-tint-a: 0.42;
+	--glass-blur: 12px;
+}
+body.dark .glass-dense {
+	--glass-tint-a: 0.5;
+}
+body[data-glass='clear'] .glass-dense {
+	--glass-tint-a: 0.26;
+	--glass-blur: 6px;
+}
+
+/* Rim only: for large opaque-ish surfaces (windows) where refracting the backdrop would be wasteful */
+.glass-rim {
+	position: relative;
+}
+.glass-rim::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 50;
+	padding: 1px;
+	border-radius: inherit;
+	pointer-events: none;
+	background: conic-gradient(
+		from var(--glass-angle),
+		rgb(255 255 255 / 0.55),
+		rgb(255 255 255 / 0.08) 25%,
+		rgb(255 255 255 / 0.28) 50%,
+		rgb(255 255 255 / 0.08) 75%,
+		rgb(255 255 255 / 0.55)
+	);
+	mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	mask-composite: exclude;
+	-webkit-mask-composite: xor;
+}
+
+/* Interactive glass: presses in, lights up, springs back */
+.glass-interactive {
+	transition:
+		transform 420ms var(--ease-bounce),
+		background-color 200ms ease;
+}
+.glass-interactive:hover {
+	--glass-tint-a: 0.26;
+}
+.glass-interactive:active {
+	transform: scale(0.94);
+	transition-duration: 120ms;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.glass {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		background: rgb(var(--glass-tint) / 0.92);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.glass-interactive {
+		transition: none;
+	}
+}

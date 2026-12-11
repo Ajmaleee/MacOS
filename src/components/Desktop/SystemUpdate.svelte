@@ -47,7 +47,7 @@
 </script>
 
 <SystemDialog bind:this={system_update_dialog}>
-	<section class="system-update-section glass-card spring-critical" style="--corner-radius: 16px;">
+	<section class="system-update-section">
 		<img
 			width="128"
 			height="128"
@@ -56,12 +56,12 @@
 			draggable="false"
 		/>
 
-		<h3 class="glass-text-primary">Updates Available</h3>
-		<p class="glass-text-secondary">Do you want to restart to install these updates now?</p>
+		<h3>Updates Available</h3>
+		<p>Do you want to restart to install these updates now?</p>
 
 		<div class="buttons">
-			<button class="glass-button glass-interactive spring-momentum" onclick={close} style="--corner-radius: 10px;">Later</button>
-			<button class="glass-button glass-interactive spring-momentum confirm" onclick={handle_update_app} style="--corner-radius: 10px;">Update</button>
+			<button onclick={close}>Later</button>
+			<button class="confirm" onclick={handle_update_app}> Update </button>
 		</div>
 	</section>
 </SystemDialog>
@@ -80,11 +80,13 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 1.5rem;
+		gap: 1rem;
 
-		padding: 2rem;
+		padding: 1rem 0 0;
 
-		width: 24rem;
+		width: 20rem;
+
+		color: var(--system-color-dark);
 
 		h3,
 		p {
@@ -92,36 +94,43 @@
 		}
 
 		h3 {
-			font-size: 1.25rem;
-			font-weight: 600;
-			margin: 0;
+			font-size: 1.2rem;
+			font-weight: 500;
 		}
 
 		p {
-			font-size: 0.95rem;
-			margin: 0;
-			line-height: 1.5;
+			font-size: 0.9rem;
 		}
 
 		.buttons {
-			display: flex;
-			gap: 0.75rem;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 0.5rem;
 
 			width: 100%;
-			max-width: 20rem;
 
 			button {
-				flex: 1;
-				height: 2.5rem;
+				width: 100%;
+				height: 2rem;
 
 				font-weight: 500;
-				font-size: 0.9rem;
 
 				border-radius: 0.5rem;
 
+				background-color: hsla(var(--system-color-dark-hsl), 0.2);
+
+				&:hover {
+					background-color: hsla(var(--system-color-dark-hsl), 0.3);
+				}
+
 				&.confirm {
-					background: var(--system-color-primary);
+					background-color: var(--system-color-primary);
+
 					color: var(--system-color-primary-contrast);
+
+					&:hover {
+						background-color: hsla(var(--system-color-primary-hsl), 0.8);
+					}
 				}
 			}
 		}

@@ -1,34 +1,14 @@
 {
-	"name": "macos-web-liquid-glass",
+	"name": "tahoe-web",
 	"version": "14.0.0",
+	"description": "A liquid-glass macOS Tahoe desktop for the web",
+	"author": "ajmaleee__",
 	"type": "module",
-	"author": "ajmaleee__ <https://github.com/ajmaleee>",
-	"description": "macOS desktop experience in the browser — rebuilt with Apple's Liquid Glass design language featuring real-time refraction, chromatic aberration, caustic light patterns, and spring-driven animations.",
-	"keywords": [
-		"macos",
-		"liquid-glass",
-		"svelte",
-		"web-desktop",
-		"pwa",
-		"apple-design",
-		"glassmorphism",
-		"spring-animations"
-	],
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/ajmaleee/macos-web-liquid-glass.git"
-	},
-	"bugs": {
-		"url": "https://github.com/ajmaleee/macos-web-liquid-glass/issues"
-	},
-	"homepage": "https://macos-web-liquid-glass.vercel.app",
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build",
 		"serve": "vite preview",
-		"check": "svelte-check --tsconfig ./tsconfig.json",
-		"lint": "prettier --check .",
-		"format": "prettier --write ."
+		"check": "svelte-check --tsconfig ./tsconfig.json"
 	},
 	"devDependencies": {
 		"@iconify-json/gg": "^1.2.1",
@@ -39,7 +19,6 @@
 		"@iconify-json/ph": "^1.2.1",
 		"@iconify-json/uil": "^1.2.1",
 		"@sveltejs/vite-plugin-svelte": "^7.1.2",
-		"prettier": "^3.5.0",
 		"prettier-plugin-svelte": "^4.1.1",
 		"serwist": "^9.5.11",
 		"svelte": "^5.56.4",

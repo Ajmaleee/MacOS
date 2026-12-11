@@ -23,26 +23,26 @@
 	}
 </script>
 
-<div class="container glass-regular glass-refract" class:dark={preferences.theme.scheme === 'dark'} style="--corner-radius: 0 0 12px 12px;">
+<div class="container" class:dark={preferences.theme.scheme === 'dark'}>
 	{#each DAYS_OF_THE_WEEK as day, i}
-		<div class="weekday glass-text-secondary" class:weekend={[5, 6].includes(i)}>{day}</div>
+		<div class="weekday" class:weekend={[5, 6].includes(i)}>{day}</div>
 	{/each}
 
 	{#each display_days.days_in_prev_month as date (dayKey(date))}
-		<div class="day glass-button glass-interactive spring-momentum" class:today={is_today(date, false)} style="--corner-radius: 8px;">
-			<div class="date-number glass-text-tertiary" class:this-month={false}>{date}</div>
+		<div class="day" class:today={is_today(date, false)}>
+			<div class="date-number" class:this-month={false}>{date}</div>
 		</div>
 	{/each}
 
 	{#each display_days.days_in_this_month as date (dayKey(date))}
-		<div class="day glass-button glass-interactive spring-momentum" class:today={is_today(date, true)} style="--corner-radius: 8px;">
-			<div class="date-number glass-text-primary" class:this-month={true}>{date}</div>
+		<div class="day" class:today={is_today(date, true)}>
+			<div class="date-number" class:this-month={true}>{date}</div>
 		</div>
 	{/each}
 
 	{#each display_days.days_in_next_month as date (dayKey(date))}
-		<div class="day glass-button glass-interactive spring-momentum" class:today={is_today(date, false)} style="--corner-radius: 8px;">
-			<div class="date-number glass-text-tertiary" class:this-month={false}>{date}</div>
+		<div class="day" class:today={is_today(date, false)}>
+			<div class="date-number" class:this-month={false}>{date}</div>
 		</div>
 	{/each}
 </div>
@@ -57,76 +57,89 @@
 
 		font-size: 0.95rem;
 
-		padding: 0.75rem;
-
-		background: var(--glass-regular-bg);
-		backdrop-filter: blur(var(--glass-regular-blur)) saturate(var(--glass-regular-saturation));
-		border: 1px solid var(--glass-regular-border);
-		border-top: none;
-
 		> div {
 			padding: 0.5rem;
 			text-align: right;
 		}
 	}
 
+	.container.dark .day {
+		&:nth-child(7n),
+		&:nth-child(7n-1) {
+			--bgcolor: #212121;
+			--color: #eee;
+		}
+	}
+
 	.day {
-		border: none;
+		border: 1px solid #e6e5e6;
+		border-top: none;
 
 		display: flex;
 		justify-content: flex-end;
-		align-items: flex-start;
 
-		min-height: 0;
+		&:nth-child(1n) {
+			border-left: none;
+		}
 
-		background: transparent;
-		color: var(--glass-text-primary);
+		&:nth-child(7n) {
+			border-right: none;
+		}
+		&:nth-child(n + 43) {
+			border-bottom: none;
+		}
+
+		&:nth-child(7n),
+		&:nth-child(7n-1) {
+			--bgcolor: var(--system-color-grey-100);
+			--color: var(--system-color-dark);
+
+			background-color: var(--bgcolor) !important;
+			color: var(--color);
+		}
+
+		.date-number {
+			--size: 1.5rem;
+
+			height: var(--size);
+			width: var(--size);
+
+			line-height: var(--size);
+			text-align: center;
+
+			border-radius: 50%;
+
+			display: flex;
+			justify-content: center;
+			align-items: center;
+
+			color: var(--system-color-grey-500);
+		}
+
+		.this-month {
+			color: var(--system-color-dark);
+
+			:global(body.dark) & {
+				color: var(--system-color-dark);
+			}
+		}
 
 		&.today {
 			.date-number {
-				background: var(--system-color-primary);
-				color: var(--system-color-primary-contrast);
-				box-shadow:
-					0 0 12px var(--system-color-primary),
-					0 0 24px var(--system-color-primary);
+				color: #fff;
+				background-color: #ec4d3c;
+
+				--size: 1.7rem;
 			}
 		}
 	}
 
-	.date-number {
-		--size: 2rem;
-
-		height: var(--size);
-		width: var(--size);
-
-		line-height: var(--size);
-		text-align: center;
-
-		border-radius: 50%;
-
-		display: flex;
-		justify-content: center;
-		align-items: center;
-
-		font-weight: 500;
-		transition:
-			background-color var(--motion-duration-fast) var(--motion-easing-decelerate),
-			color var(--motion-duration-fast) var(--motion-easing-decelerate),
-			transform var(--motion-duration-fast) var(--motion-easing-spring-bouncy);
-	}
-
 	.weekday,
 	.weekend {
-		border-bottom: 1px solid var(--glass-regular-border);
-
-		padding: 0.5rem;
-		font-size: 0.75rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		border-bottom: 1.5px solid #c7c7cc;
 	}
 
 	.weekend {
-		color: var(--glass-text-secondary);
+		color: #808080;
 	}
 </style>

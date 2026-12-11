@@ -22,21 +22,18 @@
 	);
 </script>
 
-<section class="container glass-regular glass-refract glass-chromatic glass-specular" style="--corner-radius: 0 0 12px 12px;">
-	<header class="titlebar app-window-drag-handle glass-window-titlebar glass-specular" style="--corner-radius: 12px 12px 0 0;"></header>
-
-	<section class="main-area glass-regular glass-refract glass-liquid-edge" style="--corner-radius: 0 0 12px 12px;">
+<section class="container">
+	<header class="titlebar app-window-drag-handle"></header>
+	<section class="main-area">
 		<img
-			class="glass-caustic glass-interactive spring-bouncy"
 			style:transform={image_transform}
 			src="/app-icons/{app_id}/256.webp"
 			alt="Placeholder App"
-			style="--corner-radius: 16px;"
 		/>
 
 		<br />
 
-		<h1 class="glass-text-primary" style:display="flex" style:align-items="center" style:gap="0.5rem">
+		<h1 style:display="flex" style:align-items="center" style:gap="0.5rem">
 			Nothing here yet <img
 				style="height: 1em; width: auto; transform: translateY(0.1em);"
 				src="/emojis/wink.png"
@@ -48,11 +45,13 @@
 
 <style>
 	.container {
+		background-color: var(--system-color-light);
+
 		border-radius: inherit;
 	}
 
 	.titlebar {
-		padding: 0.5rem 0.75rem;
+		padding: 1rem 1rem;
 
 		width: 100%;
 
@@ -63,7 +62,7 @@
 
 	.main-area {
 		font-size: 1.618rem;
-		color: var(--glass-text-primary);
+		color: var(--system-color-light-contrast);
 
 		height: 100%;
 		width: 100%;
@@ -72,24 +71,10 @@
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
-
-		background: var(--glass-regular-bg);
-		backdrop-filter: blur(var(--glass-regular-blur)) saturate(var(--glass-regular-saturation));
-		border: 1px solid var(--glass-regular-border);
-		border-top: none;
-		border-radius: 0 0 12px 12px;
-
-		padding: 2rem;
 	}
 
 	img {
 		max-width: 8rem;
 		aspect-ratio: 1 / 1;
-
-		border-radius: 16px;
-
-		background: var(--glass-thin-bg);
-		backdrop-filter: blur(var(--glass-thin-blur)) saturate(var(--glass-thin-saturation));
-		border: 1px solid var(--glass-thin-border);
 	}
 </style>
