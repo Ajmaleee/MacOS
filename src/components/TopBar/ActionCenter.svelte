@@ -1,10 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	import DarkMode from '~icons/gg/dark-mode';
 	import CheckedIcon from '~icons/ic/outline-check';
-	import TransitionMaskedIcon from '~icons/mdi/transition-masked';
-	import NotchIcon from '~icons/pepicons/smartphone-notch';
+	import Wifi from '~icons/ph/wifi-high-fill';
+	import Bluetooth from '~icons/ph/bluetooth-fill';
+	import Airdrop from '~icons/ph/broadcast-fill';
+	import Moon from '~icons/ph/moon-fill';
+	import Half from '~icons/ph/circle-half-fill';
+	import Sparkle from '~icons/ph/sparkle-fill';
+	import Sun from '~icons/ph/sun-fill';
+	import Speaker from '~icons/ph/speaker-high-fill';
+	import { system_ui } from '🍎/state/system-ui.svelte';
+	import { is_desktop } from '🍎/fs/fs';
+	import { download_desktop } from '🍎/helpers/menu-actions';
 
 	import { glass } from '🍎/glass/glass';
 	import { colors } from '🍎/configs/theme/colors.config';
@@ -13,8 +21,6 @@
 	import { should_show_notch } from '🍎/state/menubar.svelte';
 	import { preferences } from '🍎/state/preferences.svelte.ts';
 
-	import ActionCenterSurface from './ActionCenterSurface.svelte';
-	import ActionCenterTile from './ActionCenterTile.svelte';
 
 	let {
 		is_theme_warning_dialog_open: _is_theme_warning_dialog_open = $bindable(),
@@ -52,303 +58,195 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <section
-	class="container glass-dense"
+	class="cc glass-dense"
 	class:dark={preferences.theme.scheme === 'dark'}
 	tabindex={-1}
 	bind:this={containerEl}
-	use:glass={{ radius: 28, bezel: 22, strength: 20 }}
+	use:glass={{ radius: 32, bezel: 24, strength: 20 }}
 >
-	<!-- Main controls: Wifi, Bluetooth, Airdrop -->
-	<ActionCenterSurface
-		grid={[
-			[1, 6],
-			[1, 2],
-		]}
-	>
-		<ActionCenterTile grid={[1, 1]} onclick={toggleTheme}>
-			<span class="toggle-icon" class:filled={preferences.theme.scheme === 'dark'}>
-				<DarkMode />
-			</span>
-			Dark mode
-		</ActionCenterTile>
-	</ActionCenterSurface>
+	<!-- connectivity -->
+	<div class="tile connect" style="--i:0">
+		{#each [['Wi-Fi', 'wifi', Wifi, 'Home'], ['Bluetooth', 'bluetooth', Bluetooth, 'On'], ['AirDrop', 'airdrop', Airdrop, 'Contacts Only']] as [label, key, Icon, sub]}
+			<button class="row" onclick={() => ((system_ui as any)[key] = !(system_ui as any)[key])}>
+				<span class="orb" class:on={(system_ui as any)[key]}><Icon /></span>
+				<span class="txt"
+					><b>{label}</b><small>{(system_ui as any)[key] ? sub : 'Off'}</small></span
+				>
+			</button>
+		{/each}
+	</div>
 
-	<ActionCenterSurface
-		grid={[
-			[7, 6],
-			[1, 2],
-		]}
-	>
-		<ActionCenterTile grid={[1, 1]} onclick={toggleMotionPreference}>
-			<span class="toggle-icon" class:filled={!preferences.reduced_motion}>
-				<TransitionMaskedIcon />
-			</span>
-			Animations
-		</ActionCenterTile>
-	</ActionCenterSurface>
+	<!-- focus + squares -->
+	<button class="tile focus" style="--i:1" onclick={() => (system_ui.focus = !system_ui.focus)}>
+		<span class="orb" class:on={system_ui.focus}><Moon /></span>
+		<span class="txt"><b>Focus</b><small>{system_ui.focus ? 'Do Not Disturb' : 'Off'}</small></span>
+	</button>
+	<div class="pair">
+	<button class="tile sq" style="--i:2" onclick={toggleTheme} aria-label="Dark mode">
+		<span class="orb" class:on={preferences.theme.scheme === 'dark'}><Half /></span>
+		<small>Dark Mode</small>
+	</button>
+	<button class="tile sq" style="--i:3" onclick={toggleMotionPreference} aria-label="Animations">
+		<span class="orb" class:on={!preferences.reduced_motion}><Sparkle /></span>
+		<small>Animations</small>
+	</button>
+	</div>
 
-	<ActionCenterSurface
-		grid={[
-			[1, 12],
-			[3, 2],
-		]}
-	>
-		<ActionCenterTile grid={[1, 1]} role="region">
-			<div class="color-picker">
-				<p>System Color</p>
-				<div class="color-palette">
-					{#each Object.keys(colors) as colorID}
-						{@const { contrastHsl, hsl } = colors[colorID][preferences.theme.scheme]}
+	<!-- sliders -->
+	<div class="tile slider" style="--i:4">
+		<b>Display</b>
+		<label style="--v:{system_ui.brightness}%">
+			<input type="range" min="30" max="100" bind:value={system_ui.brightness} />
+			<span class="knob"><Sun /></span>
+		</label>
+	</div>
+	<div class="tile slider" style="--i:5">
+		<b>Sound</b>
+		<label style="--v:{system_ui.volume}%">
+			<input type="range" min="0" max="100" bind:value={system_ui.volume} />
+			<span class="knob"><Speaker /></span>
+		</label>
+	</div>
 
-						<button
-							style:--color-hsl={hsl}
-							style:--color-contrast-hsl={contrastHsl}
-							onclick={() => (preferences.theme.primaryColor = colorID)}
-						>
-							{#if preferences.theme.primaryColor === colorID}
-								<CheckedIcon />
-							{/if}
-						</button>
-					{/each}
-				</div>
-			</div>
-		</ActionCenterTile>
-	</ActionCenterSurface>
+	<!-- liquid glass -->
+	<div class="tile wide" style="--i:6">
+		<b>Liquid Glass</b>
+		<div class="segmented">
+			{#each ['clear', 'regular', 'tinted'] as look}
+				<button
+					class:on={(preferences.glass_look ?? 'regular') === look}
+					onclick={() => (preferences.glass_look = look as any)}>{look}</button
+				>
+			{/each}
+		</div>
+	</div>
 
-	<ActionCenterSurface
-		grid={[
-			[1, 12],
-			[5, 3],
-		]}
-	>
-		<ActionCenterTile grid={[1, 1]} onclick={openWallpapersApp}>
-			<div class="wallpaper-tile">
-				<img
-					class="wallpaper-thumbnail"
-					src={wallpapers_config[preferences.wallpaper.id].thumbnail}
-					alt="Current wallpaper"
-				/>
+	<div class="tile wide" style="--i:7">
+		<b>Accent</b>
+		<div class="palette">
+			{#each Object.keys(colors) as colorID}
+				{@const { hsl } = colors[colorID][preferences.theme.scheme]}
+				<button
+					style:--c="hsl({hsl})"
+					aria-label={colorID}
+					onclick={() => (preferences.theme.primaryColor = colorID)}
+				>
+					{#if preferences.theme.primaryColor === colorID}<CheckedIcon />{/if}
+				</button>
+			{/each}
+		</div>
+	</div>
 
-				<div class="wallpaper-info">
-					<h3>{wallpapers_config[preferences.wallpaper.id].name}</h3>
-					<p>{wallpapers_config[preferences.wallpaper.id].type} wallpaper</p>
-				</div>
-			</div>
-		</ActionCenterTile>
-	</ActionCenterSurface>
-
-	<ActionCenterSurface
-		grid={[
-			[1, 12],
-			[10, 2],
-		]}
-	>
-		<ActionCenterTile grid={[1, 1]} role="region">
-			<div class="look-picker">
-				<p>Liquid Glass</p>
-				<div class="segmented">
-					{#each ['clear', 'regular', 'tinted'] as look}
-						<button
-							class:on={(preferences.glass_look ?? 'regular') === look}
-							onclick={() => (preferences.glass_look = look as any)}>{look}</button
-						>
-					{/each}
-				</div>
-			</div>
-		</ActionCenterTile>
-	</ActionCenterSurface>
-
-	<ActionCenterSurface
-		grid={[
-			[1, 12],
-			[8, 2],
-		]}
-	>
-		<ActionCenterTile grid={[1, 1]} onclick={toggleNotch}>
-			<div class="notch-tile">
-				<span class="toggle-icon" class:filled={should_show_notch.value}>
-					<NotchIcon />
-				</span>
-				Notch
-			</div>
-		</ActionCenterTile>
-	</ActionCenterSurface>
+	{#if !is_desktop}
+		<button class="tile wide dl" style="--i:8" onclick={download_desktop}>
+			<span class="orb on">⬇</span>
+			<span class="txt"><b>Get Tahoe for Desktop</b><small>Real files, any website, full screen</small></span>
+		</button>
+	{/if}
+	<button class="tile wide wp" style="--i:8" onclick={openWallpapersApp}>
+		<img src={wallpapers_config[preferences.wallpaper.id].thumbnail} alt="" />
+		<span class="txt"
+			><b>{wallpapers_config[preferences.wallpaper.id].name}</b><small
+				>{wallpapers_config[preferences.wallpaper.id].type} wallpaper</small
+			></span
+		>
+	</button>
+	<button class="tile wide notch" style="--i:9" onclick={toggleNotch}>
+		<span class="orb" class:on={should_show_notch.value}><Sparkle /></span>
+		<span class="txt"><b>Notch</b><small>{should_show_notch.value ? 'Shown' : 'Hidden'}</small></span>
+	</button>
 </section>
 
 <style>
-	.container {
-		--border-size: 0;
-
+	.cc {
+		width: 22.5rem;
+		padding: 0.7rem;
+		border-radius: 2rem;
 		display: grid;
-		grid-template-columns: repeat(12, 1fr);
-		grid-auto-rows: minmax(1.55rem, auto);
-		gap: 0.75rem;
-
-		width: 19.5rem;
-
-		padding: 0.75rem;
-
-		position: relative;
-
-		user-select: none;
-
-		border-radius: 1.8rem;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.6rem;
+		color: var(--system-color-dark);
+		font-family: var(--system-font-family);
+		transform-origin: top right;
+		animation: cc-in 520ms var(--ease-spring) both;
 	}
 
-	.toggle-icon {
-		--size: 1.7rem;
-
-		--bgcolor: var(--system-color-dark-hsl);
-		--bgalpha: 0.1;
-
-		--svgcolor: var(--system-color-light-contrast-hsl);
-		--svgalpha: 0.9;
-
-		height: var(--size) !important;
-		width: var(--size);
-
-		padding: 0;
-
-		display: flex;
-		justify-content: center;
-		place-items: center;
-
-		border-radius: 50%;
-
-		background-color: hsla(var(--bgcolor), var(--bgalpha));
-
-		transition:
-			box-shadow 100ms ease,
-			background-color 150ms ease;
-
-		:global(svg) {
-			color: hsla(var(--svgcolor), var(--svgalpha));
-		}
-
-		&:focus-visible {
-			box-shadow: 0 0 0 0.25rem hsla(var(--bgcolor), 0.4);
-		}
-
-		&.filled {
-			--bgcolor: var(--system-color-primary-hsl);
-			--bgalpha: 1;
-
-			--svgcolor: var(--system-color-primary-contrast-hsl);
-			--svgalpha: 1;
-		}
+	@keyframes cc-in {
+		from { opacity: 0; scale: 0.88; filter: blur(8px); }
+	}
+	@keyframes tile-in {
+		from { opacity: 0; translate: 0 -10px; scale: 0.94; }
 	}
 
-	.wallpaper-tile {
-		height: 100%;
-		width: 100%;
+	.tile {
+		min-width: 0;
+		padding: 0.6rem;
+		border-radius: 1.5rem;
+		text-align: left;
+		background: hsla(var(--system-color-light-hsl), 0.34);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 1px 3px rgb(0 0 0 / 0.1);
+		animation: tile-in 480ms var(--ease-spring) both;
+		animation-delay: calc(var(--i) * 36ms + 80ms);
+		transition: transform 380ms var(--ease-bounce);
+	}
+	button.tile:active { transform: scale(0.95); }
 
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 1rem;
-		align-items: center;
+	.connect { grid-row: span 2; display: grid; align-content: space-around; gap: 0.3rem; }
+	.focus { grid-column: 2; display: flex; align-items: center; gap: 0.55rem; }
+	.sq { display: grid; justify-items: center; gap: 0.25rem; padding: 0.7rem 0.3rem; }
+	.pair { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+	.slider, .wide { grid-column: span 2; }
+	.slider { display: grid; gap: 0.35rem; padding: 0.55rem 0.7rem 0.7rem; }
+	.wide { display: grid; gap: 0.5rem; }
+	.dl, .wp, .notch { display: flex; align-items: center; gap: 0.6rem; }
+	.wp img { width: 3rem; height: 2rem; border-radius: 0.6rem; object-fit: cover; }
 
-		padding: 0.25rem 0 0.25rem 0.25rem;
+	.row { display: flex; align-items: center; gap: 0.55rem; width: 100%; padding: 0.15rem; border-radius: 1rem; }
+	.txt { display: grid; line-height: 1.2; min-width: 0; }
+	b { font-weight: 600; font-size: 0.8rem; }
+	small { font-size: 0.7rem; opacity: 0.65; }
 
-		img {
-			aspect-ratio: 1 / 1;
-			height: 4.5rem;
+	.orb {
+		width: 2.1rem; height: 2.1rem; flex: none;
+		display: grid; place-items: center; border-radius: 50%;
+		font-size: 1.1rem;
+		background: hsla(var(--system-color-dark-hsl), 0.14);
+		transition: background-color 300ms var(--ease-out), color 300ms, transform 420ms var(--ease-bounce);
+	}
+	.orb.on {
+		background: hsl(var(--system-color-primary-hsl, 211 100% 50%));
+		color: white;
+		box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.5), 0 2px 8px hsla(var(--system-color-primary-hsl, 211 100% 50%) / 0.5);
+	}
+	button:active .orb { transform: scale(0.88); }
 
-			object-fit: cover;
-
-			border-radius: 0.9rem;
-		}
-
-		h3 {
-			width: 100%;
-
-			font-size: 1rem;
-			line-height: 1.618;
-		}
-
-		p {
-			text-transform: capitalize;
-			font-size: 0.8rem;
-			font-weight: 400;
-		}
+	/* slider: a pill with a glass knob that carries the icon */
+	label { position: relative; display: block; height: 1.7rem; }
+	input[type='range'] {
+		-webkit-appearance: none; appearance: none;
+		width: 100%; height: 100%; margin: 0; border-radius: 999px; cursor: pointer;
+		background: linear-gradient(90deg, rgb(255 255 255 / 0.92) var(--v), hsla(var(--system-color-dark-hsl), 0.14) var(--v));
+	}
+	input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 1.7rem; height: 1.7rem; opacity: 0; }
+	.knob {
+		position: absolute; top: 0; left: calc((100% - 1.7rem) * var(--v-n, 0.5));
+		left: clamp(0rem, calc(var(--v) - 1.7rem), calc(100% - 1.7rem));
+		width: 1.7rem; height: 1.7rem; display: grid; place-items: center;
+		color: #444; font-size: 0.95rem; pointer-events: none;
 	}
 
-	.color-picker {
-		height: max-content;
-		width: 100%;
+	.segmented { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 999px; background: hsla(var(--system-color-dark-hsl), 0.12); }
+	.segmented button { padding: 0.3rem 0; border-radius: 999px; font-size: 0.75rem; font-weight: 500; text-transform: capitalize; color: inherit; transition: background-color 250ms var(--ease-out), box-shadow 250ms; }
+	.segmented button.on { background: hsla(var(--system-color-light-hsl), 0.9); box-shadow: 0 1px 4px rgb(0 0 0 / 0.25); }
 
-		display: grid;
-		gap: 0.5rem;
-
-		padding: 0.25rem;
-
-		.color-palette {
-			margin-top: 0.5rem;
-
-			display: flex;
-			justify-content: space-between;
-
-			width: 100%;
-
-			button {
-				height: 1.4rem;
-				width: 1.4rem;
-
-				color: hsl(var(--color-contrast-hsl));
-
-				border-radius: 50%;
-
-				background-color: hsl(var(--color-hsl));
-
-				transition: box-shadow 200ms ease-in;
-
-				&:hover,
-				&:focus-visible {
-					box-shadow: 0 0 0 0.2rem hsla(var(--color-hsl), 0.25);
-				}
-			}
-		}
+	.palette { display: flex; justify-content: space-between; }
+	.palette button {
+		width: 1.55rem; height: 1.55rem; border-radius: 50%; background: var(--c); color: white;
+		display: grid; place-items: center; font-size: 0.9rem;
+		box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.5);
+		transition: transform 380ms var(--ease-bounce);
 	}
+	.palette button:hover { transform: scale(1.18); }
 
-	.look-picker {
-		width: 100%;
-		display: grid;
-		gap: 0.45rem;
-		padding: 0.15rem 0.25rem;
-
-		.segmented {
-			display: grid;
-			grid-template-columns: repeat(3, 1fr);
-			padding: 3px;
-			border-radius: 999px;
-			background: hsla(var(--system-color-dark-hsl), 0.1);
-		}
-
-		button {
-			padding: 0.28rem 0;
-			border-radius: 999px;
-			font-size: 0.75rem;
-			font-weight: 500;
-			text-transform: capitalize;
-			color: var(--system-color-dark);
-			transition:
-				background-color 250ms var(--ease-out),
-				box-shadow 250ms var(--ease-out);
-
-			&.on {
-				background: hsla(var(--system-color-light-hsl), 0.85);
-				box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-			}
-		}
-	}
-
-	.notch-tile {
-		display: flex;
-		gap: 0.5rem;
-		align-items: center;
-
-		padding: 0 0.6rem;
-
-		width: 100%;
-		height: 100%;
-	}
+	@media (prefers-reduced-motion: reduce) { .cc, .tile { animation: none; } }
 </style>

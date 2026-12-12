@@ -5,6 +5,7 @@
 	import BootupScreen from './BootupScreen.svelte';
 	import ContextMenu from './ContextMenu.svelte';
 	import SystemUpdate from './SystemUpdate.svelte';
+	import SystemOverlays from '../SystemUI/SystemOverlays.svelte';
 	import WindowsArea from './Window/WindowsArea.svelte';
 
 	const isMac = /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform);
@@ -31,6 +32,7 @@
 	<Wallpaper />
 	<BootupScreen />
 	<SystemUpdate />
+	<SystemOverlays />
 
 	<ContextMenu target_element={mainEl} />
 </div>

@@ -24,7 +24,6 @@ export const finder_menu_config = create_menu_config({
 			},
 			'show-all': {
 				title: 'Show All',
-				disabled: true,
 			},
 		},
 	},
@@ -40,7 +39,6 @@ export const finder_menu_config = create_menu_config({
 			},
 			'new-folder-with-selection': {
 				title: 'New Folder with Selection',
-				disabled: true,
 			},
 			'new-smart-folder': {
 				title: 'New Smart Folder',
@@ -50,19 +48,15 @@ export const finder_menu_config = create_menu_config({
 			},
 			open: {
 				title: 'Open',
-				disabled: true,
 			},
 			'open-with': {
 				title: 'Open With',
-				disabled: true,
 			},
 			print: {
 				title: 'Print',
-				disabled: true,
 			},
 			'close-window': {
 				title: 'Close Window',
-				disabled: true,
 				breakAfter: true,
 			},
 
@@ -71,45 +65,36 @@ export const finder_menu_config = create_menu_config({
 			},
 			rename: {
 				title: 'Rename',
-				disabled: true,
 				breakAfter: true,
 			},
 
 			compress: {
 				title: 'Compress',
-				disabled: true,
 				breakAfter: true,
 			},
 
 			duplicate: {
 				title: 'Duplicate',
-				disabled: true,
 			},
 			'make-alias': {
 				title: 'Make Alias',
-				disabled: true,
 			},
 			'quick-look': {
 				title: 'Quick Look',
-				disabled: true,
 			},
 			'show-original': {
 				title: 'Show Original',
-				disabled: true,
 			},
 			'add-to-sidebar': {
 				title: 'Add to Sidebar',
-				disabled: true,
 				breakAfter: true,
 			},
 
 			'move-to-trash': {
 				title: 'Move to Trash',
-				disabled: true,
 			},
 			eject: {
 				title: 'Eject',
-				disabled: true,
 				breakAfter: true,
 			},
 
@@ -120,7 +105,6 @@ export const finder_menu_config = create_menu_config({
 
 			tags: {
 				title: 'Tags...',
-				disabled: true,
 			},
 		},
 	},
@@ -130,29 +114,23 @@ export const finder_menu_config = create_menu_config({
 		menu: {
 			undo: {
 				title: 'Undo',
-				disabled: true,
 			},
 			redo: {
 				title: 'Redo',
-				disabled: true,
 				breakAfter: true,
 			},
 
 			cut: {
 				title: 'Cut',
-				disabled: true,
 			},
 			copy: {
 				title: 'Copy',
-				disabled: true,
 			},
 			paste: {
 				title: 'Paste',
-				disabled: true,
 			},
 			'select-all': {
 				title: 'Select All',
-				disabled: true,
 				breakAfter: true,
 			},
 
@@ -175,19 +153,15 @@ export const finder_menu_config = create_menu_config({
 		menu: {
 			'as-icons': {
 				title: 'As Icons',
-				disabled: true,
 			},
 			'as-list': {
 				title: 'As List',
-				disabled: true,
 			},
 			'as-columns': {
 				title: 'As Columns',
-				disabled: true,
 			},
 			'as-gallery': {
 				title: 'As Gallery',
-				disabled: true,
 				breakAfter: true,
 			},
 
@@ -200,50 +174,40 @@ export const finder_menu_config = create_menu_config({
 			},
 			'clean-up': {
 				title: 'Clean Up',
-				disabled: true,
 			},
 			'clean-up-by': {
 				title: 'Clean Up By',
-				disabled: true,
 				breakAfter: true,
 				menu: {},
 			},
 
 			'hide-sidebar': {
 				title: 'Hide Sidebar',
-				disabled: true,
 			},
 			'show-preview': {
 				title: 'Show Preview',
-				disabled: true,
 				breakAfter: true,
 			},
 
 			'hide-toolbar': {
 				title: 'Hide Toolbar',
-				disabled: true,
 			},
 			'show-all-tabs': {
 				title: 'Show All Tabs',
-				disabled: true,
 			},
 			'show-tab-bar': {
 				title: 'Show Tab Bar',
-				disabled: true,
 			},
 			'show-path-bar': {
 				title: 'Show Path Bar',
-				disabled: true,
 			},
 			'show-status-bar': {
 				title: 'Show Status Bar',
-				disabled: true,
 				breakAfter: true,
 			},
 
 			'customize-toolbar': {
 				title: 'Customize Toolbar...',
-				disabled: true,
 				breakAfter: true,
 			},
 
@@ -252,13 +216,11 @@ export const finder_menu_config = create_menu_config({
 			},
 			'show-preview-options': {
 				title: 'Show Preview Options',
-				disabled: true,
 				breakAfter: true,
 			},
 
 			'enter-full-screen': {
 				title: 'Enter Full Screen',
-				disabled: true,
 			},
 		},
 	},
@@ -268,11 +230,9 @@ export const finder_menu_config = create_menu_config({
 		menu: {
 			back: {
 				title: 'Back',
-				disabled: true,
 			},
 			forward: {
 				title: 'Forward',
-				disabled: true,
 			},
 			'enclosing-folder': {
 				title: 'Enclosing Folder',
@@ -328,19 +288,15 @@ export const finder_menu_config = create_menu_config({
 		menu: {
 			minimize: {
 				title: 'Minimize',
-				disabled: true,
 			},
 			zoom: {
 				title: 'Zoom',
-				disabled: true,
 			},
 			'move-window-to-left-side-of-screen': {
 				title: 'Move Window to Left Side of Screen',
-				disabled: true,
 			},
 			'move-window-to-right-side-of-screen': {
 				title: 'Move Window to Right Side of Screen',
-				disabled: true,
 			},
 			'cycle-through-windows': {
 				title: 'Cycle Through Windows',
@@ -349,19 +305,15 @@ export const finder_menu_config = create_menu_config({
 
 			'show-previous-tab': {
 				title: 'Show Previous Tab',
-				disabled: true,
 			},
 			'show-next-tab': {
 				title: 'Show Next Tab',
-				disabled: true,
 			},
 			'move-tab-to-new-window': {
 				title: 'Move Tab to New Window',
-				disabled: true,
 			},
 			'merge-all-windows': {
 				title: 'Merge all Windows',
-				disabled: true,
 				breakAfter: true,
 			},
 

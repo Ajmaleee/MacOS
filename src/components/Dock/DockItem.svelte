@@ -110,6 +110,12 @@
 		if (!shouldOpenWindow) return externalAction?.(e);
 
 		// For the bounce animation
+		if (apps.minimized[app_id]) {
+			apps.minimized[app_id] = false;
+			apps.active = app_id;
+			return;
+		}
+
 		const isAppAlreadyOpen = apps.open[app_id];
 
 		apps.open[app_id] = true;

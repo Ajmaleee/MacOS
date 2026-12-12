@@ -5,11 +5,17 @@ export type AppID = keyof typeof apps_config;
 export const apps = $state({
 	open: {
 		wallpapers: false,
-		finder: true,
+		finder: false,
 		vscode: false,
 		calculator: false,
 		// safari: false,
 		appstore: false,
+		notes: false,
+		safari: false,
+		music: false,
+		terminal: false,
+		clock: false,
+		photos: false,
 		calendar: false,
 		// 'system-preferences': false,
 
@@ -32,6 +38,12 @@ export const apps = $state({
 		calculator: 0,
 		// safari: 0,
 		appstore: 0,
+		notes: 0,
+		safari: 0,
+		music: 0,
+		terminal: 0,
+		clock: 0,
+		photos: 0,
 		calendar: 0,
 		// 'system-preferences': 0,
 
@@ -41,6 +53,9 @@ export const apps = $state({
 
 	is_being_dragged: false as boolean,
 
+	/** Windows currently genie'd into the Dock */
+	minimized: {} as Record<string, boolean>,
+
 	fullscreen: {
 		wallpapers: false,
 		finder: false,
@@ -48,6 +63,12 @@ export const apps = $state({
 		calculator: false,
 		// safari: false,
 		appstore: false,
+		notes: false,
+		safari: false,
+		music: false,
+		terminal: false,
+		clock: false,
+		photos: false,
 		calendar: false,
 		// 'system-preferences': false,
 

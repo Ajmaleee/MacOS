@@ -14,7 +14,7 @@ export type Theme = {
 };
 
 export const preferences = persisted('macos:preferences', {
-	reduced_motion: matchMedia('(prefers-reduced-motion)').matches,
+	reduced_motion: false,
 	/** Liquid Glass look, as in System Settings > Appearance */
 	glass_look: 'regular' as 'clear' | 'regular' | 'tinted',
 	theme: {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { run_menu_action } from '🍎/helpers/menu-actions';
 	import { glass } from '🍎/glass/glass';
 	import { preferences } from '🍎/state/preferences.svelte.ts';
 
@@ -10,8 +11,8 @@
 	class:dark={preferences.theme.scheme === 'dark'}
 	use:glass={{ radius: 18, bezel: 14, strength: 11 }}
 >
-	{#each Object.entries(menu) as Array<[any, any]> as [_, val]}
-		<button class="menu-item" disabled={val.disabled}>{val.title}</button>
+	{#each Object.entries(menu) as Array<[any, any]> as [key, val]}
+		<button class="menu-item" onclick={() => run_menu_action(key, val.title)}>{val.title}</button>
 		{#if val.breakAfter}
 			<div class="divider"></div>
 		{/if}

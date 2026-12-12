@@ -89,7 +89,8 @@ body.dark[data-glass='tinted'] {
 	content: '';
 	position: absolute;
 	inset: 0;
-	z-index: 1;
+	/* behind the content: icons and text always sit on top of the glass */
+	z-index: -1;
 	padding: 1.2px;
 	border-radius: inherit;
 	pointer-events: none;
@@ -116,7 +117,7 @@ body.dark[data-glass='tinted'] {
 	content: '';
 	position: absolute;
 	inset: 0;
-	z-index: 0;
+	z-index: -1;
 	border-radius: inherit;
 	pointer-events: none;
 	background: radial-gradient(

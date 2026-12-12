@@ -34,18 +34,10 @@ const vscode = create_app_config({
 	width: 800,
 });
 
-const finder = create_app_config({
-	title: 'Finder',
-	resizable: true,
+const finder = create_app_config({ title: 'Finder', width: 860, height: 540, resizable: true });
 
-	// dockBreaksBefore: true,
-	should_open_window: false,
-});
-
-const safari = create_app_config({
-	title: 'Safari',
-	resizable: true,
-});
+const safari = create_app_config({ title: 'Safari', width: 980, height: 640, resizable: true });
+const music = create_app_config({ title: 'Music', width: 380, height: 620, resizable: true });
 
 const systemPreferences = create_app_config({
 	title: 'System Preferences',
@@ -75,13 +67,24 @@ const appstore = create_app_config({
 	resizable: true,
 });
 
+const notes = create_app_config({ title: 'Notes', width: 720, height: 480 });
+const terminal = create_app_config({ title: 'Terminal', width: 640, height: 420 });
+const clock = create_app_config({ title: 'Clock', width: 360, height: 480, resizable: false });
+const photos = create_app_config({ title: 'Photos', width: 760, height: 520 });
+
 export const apps_config = {
 	finder,
+	safari,
+	music,
 	wallpapers,
 	calculator,
 	calendar,
 	vscode,
 	appstore,
+	notes,
+	terminal,
+	clock,
+	photos,
 	// safari,
 
 	// 'system-preferences': systemPreferences,

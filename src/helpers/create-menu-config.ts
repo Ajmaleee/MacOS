@@ -8,6 +8,9 @@ const apple_menu = {
 		'system-preferences': {
 			title: 'System Preferences...',
 		},
+		'download-desktop': {
+			title: 'Get the Desktop App...',
+		},
 		'app-store': {
 			title: 'App Store...',
 			breakAfter: true,
