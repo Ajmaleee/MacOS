@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { backOut } from 'svelte/easing';
+	import { SPRINGS, spring_ease } from '🍎/glass/motion';
 	import { click_outside, elevation, portal, trapFocus } from '🍎/actions';
 	import { glass } from '🍎/glass/glass';
 	import { fade_out } from '🍎/helpers/fade.ts';
@@ -39,7 +39,7 @@
 	): SvelteTransitionReturnType {
 		return {
 			duration,
-			easing: backOut,
+			easing: spring_ease(SPRINGS.dialog, 0.7),
 			css: (t) => `transform: scale(${0.86 + 0.14 * t}); opacity: ${Math.min(1, t * 2)}`,
 		};
 	}
@@ -60,7 +60,7 @@
 			in:dialog_open_transition
 			out:fade_out
 			use:trapFocus
-			use:glass={{ radius: 30, bezel: 24, strength: 22 }}
+			use:glass={{ material: 'frosted', radius: 32, interactive: false }}
 			use:click_outside={() => backdrop_dismiss && close()}
 			onclick={(e) => e.stopPropagation()}
 		>

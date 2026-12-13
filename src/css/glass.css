@@ -194,3 +194,10 @@ body[data-glass='clear'] .glass-dense {
 		transition: none;
 	}
 }
+
+/* liquid-ui has taken over: hide the CSS fallback dressing (rim, sheen). The engine also clears
+   background, border and shadow itself once its first frame is ready. */
+.glass[data-lg-ready]::before,
+.glass[data-lg-ready]::after {
+	display: none;
+}

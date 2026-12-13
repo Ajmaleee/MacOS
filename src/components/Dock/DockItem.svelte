@@ -146,7 +146,7 @@
 		style:top={preferences.reduced_motion ? '-50px' : '-35%'}
 		style:transform="translate(0, {$appOpenIconBounceTransform}px)"
 		use:elevation={'dock-tooltip'}
-		use:glass={{ radius: 12, bezel: 9, strength: 9 }}
+		use:glass={{ material: 'frosted', radius: 12, interactive: false }}
 	>
 		{title}
 	</p>

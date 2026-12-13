@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { elevation } from '🍎/actions';
+	import { refresh_backdrop } from '🍎/glass/glass';
 	import { wallpapers_config } from '🍎/configs/wallpapers/wallpaper.config.ts';
 	import { smaller_closest_value } from '🍎/helpers/smaller-closest-value.ts';
 	import { create_interval } from '🍎/state/interval.svelte.ts';
@@ -85,20 +86,25 @@
 <!-- This preload and render the image for browser but invisible to user -->
 <img src={preferences.wallpaper.image} aria-hidden="true" alt="" onload={previewImageOnLoad} />
 
-<div
+<!-- The wallpaper is also the liquid-glass backdrop: the glass bends exactly this picture -->
+<img
+	id="lg-backdrop"
 	class="background-cover"
-	style:background-image="url({visible_background_image})"
+	src={visible_background_image}
+	alt=""
+	onload={refresh_backdrop}
 	use:elevation={'wallpaper'}
-></div>
+/>
 
 <style>
-	img {
+	/* the invisible preloader */
+	img[aria-hidden='true'] {
 		height: 1px;
 		width: 1px;
-
 		display: none;
 	}
 
+	/* the visible wallpaper, which liquid-ui also uses as the picture it bends */
 	.background-cover {
 		height: 100%;
 		width: 100%;
@@ -107,12 +113,8 @@
 		top: 0;
 		left: 0;
 
-		will-change: background-image;
-
-		transition: background-image 150ms ease-in;
-
-		background-repeat: no-repeat;
-		background-size: cover;
-		background-position: center;
+		object-fit: cover;
+		object-position: center;
+		pointer-events: none;
 	}
 </style>

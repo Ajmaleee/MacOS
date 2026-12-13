@@ -15,6 +15,11 @@ export const system_ui = $state({
 let toast_id = 0;
 
 export function toast(title: string, body?: string, ms = 3200) {
+	// the page leans toward the arriving toast, then lets go
+	document.getElementById('windows-area')?.animate(
+		[{ scale: 1 }, { scale: 0.99, offset: 0.35 }, { scale: 1 }],
+		{ duration: 760, easing: 'cubic-bezier(.3,.7,.3,1)' },
+	);
 	const id = ++toast_id;
 	system_ui.toasts.push({ id, title, body });
 	setTimeout(() => {

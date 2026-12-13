@@ -9,7 +9,7 @@
 <section
 	class="container glass-dense"
 	class:dark={preferences.theme.scheme === 'dark'}
-	use:glass={{ radius: 18, bezel: 14, strength: 11 }}
+	use:glass={{ material: 'frosted', radius: 18, interactive: false }}
 >
 	{#each Object.entries(menu) as Array<[any, any]> as [key, val]}
 		<button class="menu-item" onclick={() => run_menu_action(key, val.title)}>{val.title}</button>

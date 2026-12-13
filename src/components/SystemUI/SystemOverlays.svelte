@@ -20,7 +20,7 @@
 <!-- notifications -->
 <div class="toasts">
 	{#each system_ui.toasts as t (t.id)}
-		<div class="toast glass-dense" use:glass={{ radius: 24, bezel: 16, strength: 12 }}>
+		<div class="toast glass-dense" use:glass={{ material: 'frosted', radius: 24, interactive: false }}>
 			<b>{t.title}</b>
 			{#if t.body}<span>{t.body}</span>{/if}
 		</div>
@@ -33,7 +33,7 @@
 		{#if system_ui.screen === 'locked'}
 			<time>{now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time>
 			<p>{now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}</p>
-			<span class="hint glass" use:glass={{ radius: 22, bezel: 14, strength: 10 }}>Click to unlock</span>
+			<span class="hint glass" use:glass={{ material: 'clear', radius: 'pill' }}>Click to unlock</span>
 		{:else if system_ui.screen === 'off'}
 			<span class="hint">Click to power on</span>
 		{/if}
@@ -46,10 +46,10 @@
 	.toast {
 		min-width: 15rem; max-width: 22rem; padding: 0.7rem 1rem; border-radius: 1.5rem; display: grid; gap: 0.1rem;
 		color: var(--system-color-dark); font-family: var(--system-font-family); font-size: 0.85rem;
-		animation: toast-in 560ms var(--ease-spring) both;
+		animation: toast-in 700ms var(--ease-spring) both;
 	}
 	.toast span { opacity: 0.75; }
-	@keyframes toast-in { from { opacity: 0; translate: 40px -12px; scale: 0.9; filter: blur(6px); } }
+	@keyframes toast-in { from { opacity: 0; translate: 40px -12px; scale: 0.8; filter: blur(8px); } }
 
 	.screen { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; justify-items: center; color: white; font-family: var(--system-font-family); animation: wake 600ms var(--ease-out) both; }
 	.sleep, .off, .restarting { background: #000; }

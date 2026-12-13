@@ -3,6 +3,8 @@ export const author = {
 	name: 'ajmaleee__',
 	project: 'Tahoe Web',
 	tagline: 'A liquid-glass macOS desktop that runs in your browser.',
-	/** Set this to your repository URL; the "Source" dock icon opens it. */
+	/** The hosted web version. */
+	site_url: 'https://mactahoe.pages.dev',
+	/** Set this to your GitHub repository URL (https://github.com/<you>/<repo>): the Source icon and the desktop download button use it. */
 	repo_url: '',
 } as const;

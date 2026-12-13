@@ -19,7 +19,7 @@ const open_ids = () => (Object.keys(apps.open) as AppID[]).filter((id) => apps.o
 export function download_desktop() {
 	if (is_desktop) return toast('Tahoe Desktop', "You're already running the desktop app");
 	if (author.repo_url) return void window.open(`${author.repo_url}/releases/latest`, '_blank');
-	toast('Desktop app', 'Push the repo to GitHub, run the "Desktop app" workflow, then set repo_url in author.config.ts');
+	toast('Desktop app', 'Add your GitHub repo URL as repo_url in author.config.ts to enable this button');
 }
 
 const exec = (cmd: string) => document.execCommand(cmd);

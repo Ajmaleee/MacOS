@@ -1,5 +1,7 @@
 # Tahoe Web
 
+Live at **https://mactahoe.pages.dev** · Desktop builds in the repository's Releases.
+
 A macOS Tahoe desktop that runs in your browser, built around the part everyone notices first: **Liquid Glass**.
 
 ![Tahoe Web demo](docs/demo.gif)
@@ -8,22 +10,23 @@ The Dock, menus, Control Center and dialogs are not blurred rectangles. Each one
 
 ## How the glass works
 
-1. For every glass element, `src/glass/glass.ts` models a convex bezel and traces a vertical ray through it with Snell's law (index 1.5).
-2. The resulting displacement is baked into a map sized to that element.
-3. An SVG filter reads the map with `feDisplacementMap` three times, once per colour channel at slightly different strengths, which produces the colour fringing you see on real glass edges.
-4. The filter is applied to the element's backdrop with `backdrop-filter: url(#…)`.
-5. `src/css/glass.css` adds the rest: tint, inner thickness shading, and a specular rim whose highlight turns toward your cursor.
+Every glass surface (Dock, tooltips, menus, Control Center, dialogs, notifications) is drawn by [liquid-ui](https://github.com/bilalgursen/liquid-glass), a WebGL2 lens that refracts the picture behind it:
 
-Open Control Center and try **Liquid Glass: Clear / Regular / Tinted**.
+1. The wallpaper is a real `<img id="lg-backdrop">`. The engine uploads it as a texture.
+2. Each glass element is mounted with the `use:glass` action (`src/glass/glass.ts`), which asks the engine for a `clear` or `frosted` material.
+3. The shader bends the wallpaper at the rim, splits colour, frosts the middle and adds rim light and spring reactions.
+4. Each element keeps its own CSS look (`src/css/glass.css`) until the first glass frame, and permanently if WebGL2 isn't available.
+
+The engine lives, unmodified, in `public/vendor/liquid-glass.js` with its MIT notice next to it. Glass bends the wallpaper only, not windows that pass behind it.
+
+Open Control Center and try **Liquid Glass: Clear / Regular / Tinted** for the CSS fallback look.
 
 ### Browser support
 
 | Browser | Result |
 | --- | --- |
-| Chrome, Edge, Brave, Arc | Full refraction |
-| Safari, Firefox | Frosted blur plus rim light (no bending) |
-
-Add `?glass=flat` to the URL to turn refraction off and compare.
+| Any browser with WebGL2 (Chrome, Edge, Safari, Firefox) | Full refraction |
+| No WebGL2 | CSS frosted blur plus rim light |
 
 ## Run it
 
@@ -52,7 +55,7 @@ pnpm desktop:dist   # make an installer in ./release
 
 ### Let GitHub build it for you
 
-Push the repo to GitHub, open **Actions → Desktop app → Run workflow** (or push a tag such as `v1.0.0`). It builds a Windows installer and portable `.exe`, a Linux AppImage and a macOS dmg, and attaches them to the release for tags. Then set `repo_url` in `src/configs/author.config.ts`: the web version's **Get Tahoe for Desktop** button (Control Center and Apple menu) opens that repository's latest release.
+Push the repo to GitHub. The **Desktop app** workflow runs on every push to `main` (and via **Actions → Run workflow**), builds a Windows installer and portable `.exe`, a Linux AppImage and a macOS dmg, and publishes them to the repository's **latest** release. Pushing a tag such as `v1.0.0` makes a versioned release. Then set `repo_url` in `src/configs/author.config.ts`: the web version's **Get Tahoe for Desktop** button (Control Center and Apple menu) opens that repository's latest release.
 
 ## Make it yours
 
@@ -62,4 +65,4 @@ Push the repo to GitHub, open **Actions → Desktop app → Run workflow** (or p
 
 ## Credits
 
-Built by **ajmaleee__**. It started from the open-source Svelte macOS Web project by Puru Vijay (MIT), whose copyright notice is kept in `LICENSE`. The refraction approach draws on public write-ups of SVG displacement-map glass, and the look follows Apple's Liquid Glass design announced with macOS Tahoe 26.
+Built by **ajmaleee__**. It started from the open-source Svelte macOS Web project by Puru Vijay (MIT), whose copyright notice is kept in `LICENSE`. The glass engine is liquid-ui by Bilal Abdullah Gürşen (MIT, notice in `public/vendor/`), and the look follows Apple's Liquid Glass design announced with macOS Tahoe 26.

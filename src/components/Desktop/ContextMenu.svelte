@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { glass } from '🍎/glass/glass';
+	import { grow } from '🍎/glass/motion';
 	import { elevation } from '🍎/actions';
 	import { context_menu_config } from '🍎/configs/menu/context.menu.config.ts';
 	import { fade_out } from '🍎/helpers/fade.ts';
@@ -47,7 +48,8 @@
 		style:transform="translate({x_pos}px, {y_pos}px)"
 		out:fade_out
 		use:elevation={'context-menu'}
-		use:glass={{ radius: 18, bezel: 14, strength: 11 }}
+		use:grow={{ open: true }}
+		use:glass={{ material: 'frosted', radius: 18, interactive: false }}
 	>
 		{#each Object.values(context_menu_config.default) as contents}
 			<button class="menu-item">{contents.title}</button>

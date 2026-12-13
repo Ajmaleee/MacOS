@@ -14,7 +14,7 @@
 	import { is_desktop } from '🍎/fs/fs';
 	import { download_desktop } from '🍎/helpers/menu-actions';
 
-	import { glass } from '🍎/glass/glass';
+	import { glass, glass_tabs } from '🍎/glass/glass';
 	import { colors } from '🍎/configs/theme/colors.config';
 	import { wallpapers_config } from '🍎/configs/wallpapers/wallpaper.config';
 	import { apps } from '🍎/state/apps.svelte.ts';
@@ -62,7 +62,7 @@
 	class:dark={preferences.theme.scheme === 'dark'}
 	tabindex={-1}
 	bind:this={containerEl}
-	use:glass={{ radius: 32, bezel: 24, strength: 20 }}
+	use:glass={{ material: 'frosted', radius: 32, interactive: false }}
 >
 	<!-- connectivity -->
 	<div class="tile connect" style="--i:0">
@@ -111,9 +111,13 @@
 	<!-- liquid glass -->
 	<div class="tile wide" style="--i:6">
 		<b>Liquid Glass</b>
-		<div class="segmented">
+		<div
+			class="segmented"
+			use:glass_tabs={{ value: preferences.glass_look ?? 'regular', onChange: (v) => (preferences.glass_look = v as any) }}
+		>
 			{#each ['clear', 'regular', 'tinted'] as look}
 				<button
+					data-value={look}
 					class:on={(preferences.glass_look ?? 'regular') === look}
 					onclick={() => (preferences.glass_look = look as any)}>{look}</button
 				>
@@ -237,6 +241,7 @@
 
 	.segmented { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 999px; background: hsla(var(--system-color-dark-hsl), 0.12); }
 	.segmented button { padding: 0.3rem 0; border-radius: 999px; font-size: 0.75rem; font-weight: 500; text-transform: capitalize; color: inherit; transition: background-color 250ms var(--ease-out), box-shadow 250ms; }
+	.segmented[data-lens] button.on { background: transparent; box-shadow: none; }
 	.segmented button.on { background: hsla(var(--system-color-light-hsl), 0.9); box-shadow: 0 1px 4px rgb(0 0 0 / 0.25); }
 
 	.palette { display: flex; justify-content: space-between; }

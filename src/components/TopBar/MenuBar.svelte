@@ -1,6 +1,7 @@
 <script lang="ts">
 	import AppleIcon from '~icons/mdi/apple';
 	import { click_outside, elevation, focus_outside } from '🍎/actions';
+	import { grow } from '🍎/glass/motion';
 	import { menubar_state } from '🍎/state/menubar.svelte';
 	import Menu from './Menu.svelte';
 </script>
@@ -32,8 +33,12 @@
 
 			<div
 				class="menu-parent"
-				style:visibility={menubar_state.active === menuID ? 'visible' : 'hidden'}
+				class:open={menubar_state.active === menuID}
 				use:elevation={'menubar-menu-parent'}
+				use:grow={{
+					open: menubar_state.active === menuID,
+					origin: (n) => [n.parentElement!.querySelector('.menu-button')!.getBoundingClientRect().width / 2, -8],
+				}}
 			>
 				<Menu menu={menuConfig.menu} />
 			</div>
@@ -52,6 +57,13 @@
 	.menu-parent {
 		position: absolute;
 		margin-top: 1.5px;
+		/* stay visible while the close spring plays, then hide */
+		visibility: hidden;
+		transition: visibility 0s linear 0.45s;
+	}
+	.menu-parent.open {
+		visibility: visible;
+		transition-delay: 0s;
 	}
 
 	.menu-button {

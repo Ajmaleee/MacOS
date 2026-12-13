@@ -59,7 +59,7 @@
 		class:hidden={is_dock_hidden.value}
 		onmousemove={(event) => (dock_mouse_x = event.x)}
 		onmouseleave={() => (dock_mouse_x = null)}
-		use:glass={{ radius: 30, bezel: 20, strength: 18 }}
+		use:glass={{ material: 'clear', radius: 30, interactive: false }}
 	>
 		{#each Object.entries(apps_config) as [appID, config]}
 			{#if config.dock_breaks_before}
